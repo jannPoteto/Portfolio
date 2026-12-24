@@ -2,10 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {EMAIL,createChatState,respond,buildBrief,draftLinks,PROJECTS} from './chat-model.mjs';
 
-test('all listed projects have grounded answers and their current project destinations',()=>{
+test('the featured projects have grounded answers and working internal demo destinations',()=>{
   for(const project of PROJECTS){const r=respond(createChatState(),`Tell me about ${project.name}`);assert(r.reply.text.includes(project.name==='Student Enrollment'?'Enrollment':project.name));assert(r.reply.links.some(([,url])=>url===project.url));assert.equal(r.handoff,false);}
-  assert.match(respond(createChatState(),'Is Boja a live application?').reply.text,/concept/);
-  assert.match(respond(createChatState(),'Explain Alaga').reply.text,/does not deliver reminders/);
+  assert.deepEqual(PROJECTS.map(project=>project.name), ['CABUS','Student Enrollment','Pauseglass']);
 });
 test('pricing and availability questions never invent a quote or a promised response time',()=>{
   for(const question of ['How much does it cost?','What are your rates?','Are you available next week?','What is your turnaround?']){
@@ -64,7 +63,26 @@ test('respond is pure and untrusted strings remain data',()=>{
   assert.deepEqual(initial,createChatState());assert.match(r.state.brief.request,/<img/);assert.doesNotMatch(r.reply.text,/<img/);
 });
 test('the guide identifies itself accurately rather than posing as John or a live agent',()=>{
-  for(const text of ['Who are you?','Are you a human?','What can you do?']){
+  for(const text of ['Who are you?','Are you an AI?','Are you a human?','What can you do?']){
     const r=respond(createChatState(),text);assert.match(r.reply.text,/automated FAQ/);assert.match(r.reply.text,/does not book work/);assert.equal(r.handoff,false);
   }
+});
+test('AI, cybersecurity, and modern web engineering queries return grounded answers',()=>{
+  for(const text of [
+    'What AI and LLM work does John do?',
+    'Tell me about his cybersecurity and threat defense focus.',
+    'Does he use React, Next.js, TypeScript, and Supabase for web development?'
+  ]){
+    const r=respond(createChatState(),text);
+    assert.match(r.reply.text,/AI, cybersecurity, and web engineering/);
+    assert.match(r.reply.text,/JavaScript/);
+    assert.match(r.reply.text,/LLM workflows/);
+    assert.match(r.reply.text,/threat analysis/);
+    assert(r.reply.links.some(([,url])=>url==='#skills'));
+    assert.equal(r.handoff,false);
+  }
+  const about=respond(createChatState(),'Who is John?');
+  assert.match(about.reply.text,/AI, cybersecurity, and web engineering/);
+  assert(about.reply.links.some(([,url])=>url==='#story'));
+  assert.equal(about.handoff,false);
 });

@@ -1,0 +1,715 @@
+/* Editorial Specimen Poster Hero (#home)
+   Matches #about's cinematic typography, dark/light theme parity,
+   interactive canvas layer contract, and restrained editorial motion. */
+
+:root[data-theme="light"] .portfolio-main { --accent: #00648e; }
+
+#home {
+  --hero-ease: cubic-bezier(.23, 1, .32, 1);
+  --hero-glint: #71e3ff;
+  --hero-scroll: 0;
+  --hero-solid-ink: #f0f7ff;
+  --hero-stroke-fill: rgba(186, 232, 255, 0.08);
+  --hero-stroke-line: rgba(140, 218, 255, 0.62);
+  --hero-stroke-glow: rgba(56, 189, 248, 0.28);
+  --hero-dock-shadow: 0 2px 22px rgba(3, 8, 20, 0.85);
+  --hero-btn-glass: rgba(9, 27, 44, 0.68);
+  --hero-btn-glass-hover: rgba(18, 45, 70, 0.86);
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--bar-height) + 18px);
+  overflow: clip;
+  isolation: auto;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  text-align: left;
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+:root[data-theme="light"] #home {
+  --hero-glint: #007eac;
+  --hero-solid-ink: #081629;
+  --hero-stroke-fill: rgba(19, 79, 112, 0.07);
+  --hero-stroke-line: rgba(19, 95, 133, 0.58);
+  --hero-stroke-glow: rgba(2, 132, 199, 0.16);
+  --hero-dock-shadow: 0 1px 14px rgba(245, 245, 245, 0.92);
+  --hero-btn-glass: rgba(255, 255, 255, 0.78);
+  --hero-btn-glass-hover: rgba(226, 234, 240, 0.92);
+}
+
+/* Hide any legacy static specimen artwork inside #home */
+#home .hero-art {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 0: Slow Breathing Ambient Radial Blue Halo
+   -------------------------------------------------------------------------- */
+#home .hero-ambient-glow {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 52% at 52% 38%, rgba(56, 189, 248, 0.14) 0%, rgba(12, 54, 108, 0.14) 38%, transparent 74%),
+    radial-gradient(ellipse 40% 34% at 24% 26%, rgba(113, 227, 255, 0.08) 0%, transparent 68%);
+  will-change: transform, opacity;
+}
+
+:root[data-theme="light"] #home .hero-ambient-glow {
+  background:
+    radial-gradient(ellipse 56% 52% at 52% 38%, rgba(56, 189, 248, 0.14) 0%, rgba(186, 222, 246, 0.18) 42%, transparent 74%),
+    radial-gradient(ellipse 40% 34% at 24% 26%, rgba(14, 165, 233, 0.07) 0%, transparent 68%);
+}
+
+/* --------------------------------------------------------------------------
+   LAYERS 1 & 3: Interactive Simulation Canvases (owned by hero-cinema.js)
+   -------------------------------------------------------------------------- */
+#home .hero-sim-canvas,
+#home .hero-sim-front-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+#home .hero-sim-canvas {
+  z-index: 1;
+}
+
+#home .hero-sim-front-canvas {
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   Two-line title alongside the koi
+   -------------------------------------------------------------------------- */
+#home .hero-stage-type {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  width: min(1520px, 86%);
+  margin-inline: auto;
+  padding-block: clamp(14px, 2.8vh, 38px) clamp(10px, 2vh, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2px, 0.8vh, 14px);
+  pointer-events: none;
+  user-select: none;
+  opacity: clamp(0, 1 - var(--hero-scroll) * 1.85, 1);
+  will-change: opacity;
+}
+
+#home .hero-monument-row {
+  display: flex;
+  width: auto;
+  padding: 20px 24px;
+  margin: -20px -24px;
+  will-change: transform;
+}
+
+#home.hero-entering .hero-monument-row {
+  overflow: hidden;
+}
+
+#home .hero-monument-row.row-top {
+  justify-content: flex-start;
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * -48px),
+    calc(var(--hero-scroll, 0) * -22px),
+    0
+  );
+}
+
+#home .hero-monument-row.row-bottom {
+  justify-content: flex-start;
+  transform: translate3d(
+    calc(var(--hero-scroll, 0) * 48px),
+    calc(var(--hero-scroll, 0) * 14px),
+    0
+  );
+}
+
+#home .hero-monument-word {
+  position: relative;
+  display: inline-block;
+  font: 400 min(15vw, 25svh, 16rem)/.86 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+  color: var(--hero-solid-ink);
+}
+
+#home .row-top .hero-monument-word {
+  font-style: italic;
+  font-size: min(12vw, 20svh, 13rem);
+  color: var(--accent);
+  padding-right: .12em;
+}
+
+#home .row-bottom .hero-monument-word {
+  margin-left: .16em;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 4: ASYMMETRIC BOTTOM EDITORIAL DOCK (Bio Left + CTAs Right)
+   -------------------------------------------------------------------------- */
+#home .hero-dock {
+  position: relative;
+  z-index: 4;
+  grid-row: 2;
+  align-self: end;
+  width: min(1520px, 86%);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto;
+  align-items: end;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(14px, 2.2vh, 26px) 0 clamp(26px, 3.6vh, 40px);
+  transform: translate3d(0, calc(var(--hero-scroll, 0) * -16px), 0);
+  will-change: transform;
+}
+
+#home .hero-dock-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+#home .hero-name {
+  position: relative;
+  font: 600 clamp(2rem, 3vw, 3rem)/1.02 "DM Sans", sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--hero-h1-ink);
+  margin: 0;
+  max-width: 100%;
+  text-shadow: var(--hero-dock-shadow);
+}
+
+#home .hero-name span {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+#home .hero-word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0.13em;
+  margin-inline: -0.13em;
+  margin-block: -0.13em;
+  vertical-align: bottom;
+}
+
+#home .hero-letter {
+  display: inline-block;
+}
+
+#home .hero-role {
+  position: relative;
+  font: 500 clamp(0.84rem, 1.08vw, 0.98rem)/1.35 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--eyebrow-ink);
+  text-shadow:
+    0 0 18px color-mix(in srgb, var(--accent) 40%, transparent),
+    var(--hero-dock-shadow);
+  overflow: hidden;
+  padding: 0.13em;
+  margin: 10px -0.13em 14px;
+}
+
+:root[data-theme="light"] #home .hero-role {
+  text-shadow:
+    0 0 12px rgba(2, 132, 199, 0.16),
+    var(--hero-dock-shadow);
+}
+
+#home .lede {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--lede-ink);
+  font-size: clamp(0.96rem, 1.08vw, 1.06rem);
+  line-height: 1.58;
+  text-align: left;
+  overflow: hidden;
+  text-shadow: var(--hero-dock-shadow);
+}
+
+#home .lede > span {
+  display: block;
+}
+
+#home .lede strong {
+  position: relative;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#home .lede strong::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 1.5px;
+  background: var(--hero-glint);
+  box-shadow: 0 0 8px var(--hero-glint);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+}
+
+#home .hero-dock-right {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+#home .hero-dock-right .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0;
+}
+
+#home .button {
+  min-height: 50px;
+  padding: 12px 21px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  background: var(--hero-btn-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: none;
+}
+
+#home .button:hover {
+  background: var(--hero-btn-glass-hover);
+}
+
+#home .button.primary {
+  background: var(--button-primary-surface);
+  border-color: var(--button-primary-border-ink);
+  color: var(--button-primary-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#home .button.primary:hover {
+  background: var(--button-primary-hover-surface);
+  color: var(--button-primary-ink);
+}
+
+#home #motion-toggle {
+  transition: none;
+}
+
+#home :is(.button, #motion-toggle):active {
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 4: BOTTOM HAIRLINE FOOTER BAR
+   -------------------------------------------------------------------------- */
+#home .hero-foot {
+  position: relative;
+  z-index: 4;
+  grid-row: 3;
+  justify-content: center;
+  border: 0;
+  width: 86%;
+  padding-inline: 0;
+}
+
+#home .hero-foot a {
+  position: static;
+  left: auto;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   KEYFRAMES & ENTRANCE CHOREOGRAPHY (0ms -> ~720ms)
+   -------------------------------------------------------------------------- */
+@keyframes hero-glow-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-monument-in {
+  from {
+    transform: translate3d(0, 108%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-clarify {
+  from {
+    filter: blur(4px);
+  }
+}
+
+@keyframes hero-arrive {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-decode {
+  0%, 40%, 80% { transform: translateY(-100%); }
+  20%, 60% { transform: translateY(-200%); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes hero-sheen {
+  from {
+    clip-path: polygon(-48% 0, 0 0, -8% 100%, -56% 100%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  to {
+    clip-path: polygon(108% 0, 156% 0, 148% 100%, 100% 100%);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-bob {
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-motion] #home .hero-ambient-glow {
+    animation: hero-glow-breathe 9.5s ease-in-out infinite;
+  }
+
+  [data-hero-motion] .hero-entering .row-top .hero-monument-word {
+    animation: hero-monument-in 480ms var(--hero-ease) 0ms backwards;
+  }
+
+  [data-hero-motion] .hero-entering .row-bottom .hero-monument-word {
+    animation: hero-monument-in 520ms var(--hero-ease) 85ms backwards;
+  }
+
+  [data-hero-motion] .hero-entering .hero-name .hero-letter {
+    animation: hero-rise 360ms var(--hero-ease) calc(120ms + 22ms * var(--letter)) backwards;
+  }
+
+  [data-hero-motion] .hero-entering [data-highlight] {
+    position: relative;
+  }
+
+  [data-hero-motion] .hero-entering [data-highlight]::after {
+    content: attr(data-highlight) / "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: var(--hero-glint);
+    background: linear-gradient(115deg, var(--hero-glint), var(--ink), var(--hero-glint));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hero-sheen 220ms linear calc(420ms + var(--letter, 0) * 20ms) both;
+  }
+
+  [data-hero-motion] .hero-entering .hero-monument-word[data-highlight]::after {
+    -webkit-text-stroke: 0;
+    animation-duration: 380ms;
+    animation-delay: 340ms;
+  }
+
+  [data-hero-motion] .hero-entering .hero-role .hero-word {
+    animation: hero-rise 340ms var(--hero-ease) 190ms backwards;
+  }
+
+  [data-hero-motion] .hero-entering .hero-role .hero-letter {
+    clip-path: inset(0);
+  }
+
+  [data-hero-motion] .hero-entering .hero-role .hero-letter > span {
+    position: relative;
+    display: block;
+    animation: hero-decode 380ms steps(1, end) calc(210ms + var(--letter) * 6ms) backwards;
+  }
+
+  [data-hero-motion] .hero-entering .hero-role .hero-letter > span::after {
+    content: "0\A 1";
+    position: absolute;
+    inset: 100% 0 auto;
+    white-space: pre;
+    color: var(--hero-glint);
+  }
+
+  [data-hero-motion] .hero-entering .hero-role .hero-letter:nth-child(even) > span::after {
+    content: "1\A 0";
+  }
+
+  [data-hero-motion] .hero-entering .lede > span {
+    animation:
+      hero-rise 320ms var(--hero-ease) 280ms backwards,
+      hero-clarify 320ms var(--hero-ease) 280ms backwards;
+  }
+
+  [data-hero-motion] .hero-entering .lede > span + span {
+    animation-delay: 360ms;
+  }
+
+  [data-hero-motion] .hero-entering .actions .button:not(:focus),
+  [data-hero-motion] .hero-entering .hero-foot:not(:focus-within) {
+    animation: hero-arrive 300ms var(--hero-ease) 365ms backwards;
+  }
+
+  [data-hero-motion] .hero-entering .actions .button + .button {
+    animation-delay: 415ms;
+  }
+
+  [data-hero-motion] .hero-entering .hero-foot:not(:focus-within) {
+    animation-delay: 440ms;
+  }
+
+  [data-hero-motion] #home .hero-foot a {
+    animation: hero-bob 2.6s ease-in-out 720ms infinite;
+  }
+
+  [data-hero-motion] #home :is(.button, #motion-toggle) {
+    transition:
+      background-color 200ms var(--hero-ease),
+      border-color 200ms var(--hero-ease),
+      color 200ms var(--hero-ease),
+      box-shadow 200ms var(--hero-ease),
+      transform 115ms var(--hero-ease);
+  }
+
+  [data-hero-motion] #home :is(.button, #motion-toggle):active {
+    transform: scale(0.97);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hero-motion] #home .hero-name .hero-letter {
+    transition: transform 340ms cubic-bezier(.26, 1.65, .5, 1), color 200ms var(--hero-ease);
+  }
+
+  [data-hero-motion] #home .hero-name .hero-letter:hover {
+    transform: translateY(-0.07em);
+  }
+
+  [data-hero-motion] #home .lede strong {
+    transition: color 200ms var(--hero-ease), text-shadow 200ms var(--hero-ease);
+  }
+
+  [data-hero-motion] #home .lede strong::after {
+    transition: transform 240ms var(--hero-ease), opacity 200ms var(--hero-ease);
+  }
+
+  [data-hero-motion] #home .lede strong:hover {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--hero-glint) 45%, transparent);
+  }
+
+  [data-hero-motion] #home .lede strong:hover::after {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+
+  [data-hero-motion] #home .button span {
+    transition: transform 240ms var(--hero-ease);
+  }
+
+  [data-hero-motion] #home .button:hover span {
+    transform: translate(3px, -3px);
+  }
+
+  [data-hero-motion] #home .button.primary:hover span {
+    transform: translateY(3px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PAUSE & REDUCED MOTION CONTROLS
+   -------------------------------------------------------------------------- */
+#home[data-motion="paused"] .hero-ambient-glow,
+#home[data-motion="paused"] .hero-foot a,
+body[data-ambient-paused] #home .hero-ambient-glow,
+body[data-ambient-paused] #home .hero-foot a {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-ambient-glow,
+  #home .hero-foot a,
+  #home .hero-monument-word,
+  #home .hero-name .hero-letter,
+  #home .hero-role .hero-word,
+  #home .hero-role .hero-letter > span,
+  #home .lede > span,
+  #home .actions .button,
+  #home .hero-foot {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #home .hero-stage-type,
+  #home .hero-monument-row.row-top,
+  #home .hero-monument-row.row-bottom,
+  #home .hero-dock {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE: Tablet (<= 1024px, <= 900px) & Mobile (<= 768px, <= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 850px) {
+  /* Lift .hero-foot cleanly above the fixed .chat-launcher on tablet & mobile */
+  #home {
+    padding-bottom: 68px;
+  }
+}
+
+@media (max-width: 768px) {
+  #home {
+    padding-top: calc(var(--bar-height) + 22px);
+  }
+
+  #home .hero-stage-type {
+    /* The swim path is centered in this space between the name and dock. */
+    justify-content: flex-end;
+    padding: 0 0 clamp(255px, 36svh, 420px);
+    gap: 0;
+  }
+
+  #home .row-top .hero-monument-word { font-size: min(17vw, 11svh); }
+  #home .row-bottom .hero-monument-word { font-size: min(23vw, 13svh); margin: 0; }
+  #home .hero-monument-row.row-top,
+  #home .hero-monument-row.row-bottom { justify-content: center; }
+
+  #home .hero-dock {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 20px;
+    padding: 12px 0 22px;
+  }
+
+  #home .hero-name {
+    font-size: clamp(1.45rem, 7.8vw, 2.7rem);
+    margin: 0;
+  }
+
+  #home .hero-role {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    margin: 8px -0.13em 12px;
+  }
+
+  #home .lede {
+    max-width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.56;
+  }
+
+  #home .hero-dock-right {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  #home .hero-dock-right .actions {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 10px;
+  }
+
+  #home .button {
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  #home .hero-role {
+    font-size: min(.74rem, 3.2vw);
+    letter-spacing: 0.06em;
+  }
+
+  #home .hero-dock-right .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #home .button {
+    flex: 1 1 auto;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 680px) {
+  #home {
+    padding-bottom: 66px;
+  }
+
+  #home .hero-foot {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+
+  #home .hero-foot a {
+    display: inline-flex;
+  }
+}
+
+#home .hero-foot::before, #home .hero-foot::after { content: none; }
+
+/* Keep the sky grid aligned when subtle parallax tokens are set */
+.sky-track .sky::before {
+  inset: -38px;
+  transform: translate3d(var(--far-x, 0px), var(--far-y, 0px), 0);
+}
+
+.sky-track .orbit {
+  transform: translate3d(var(--far-x, 0px), var(--far-y, 0px), 0) rotate(-14deg);
+}
+
+/* Keep the visible edge of About stable throughout its ink flicker. */
+#about .char-float[data-original] { position: relative; }
+#about .char-float[data-original]::before {
+  content: attr(data-original);
+  visibility: hidden;
+}
+#about .char-float[data-original] > .char-spring {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}

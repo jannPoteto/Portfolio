@@ -1,0 +1,58 @@
+/* Tune the artwork width, flight speed multiplier, flap period (seconds),
+   and halo radius here. The flight lane shrinks in tight spaces. */
+:root {
+  --butterfly-size: clamp(84px, 10vw, 155px);
+  --butterfly-speed: 0.85;
+  --butterfly-flap: 1.2;
+  --butterfly-glow: 3px;
+}
+:root[data-theme="dark"] { --wing-light: #4da3ff; --wing-deep: #1e6fd9; }
+:root[data-theme="light"] { --wing-light: #14599c; --wing-deep: #10427c; }
+
+.hero .hero-name {
+  font: 800 clamp(3.5rem, 10vw, 9rem)/.95 "DM Sans", sans-serif;
+  letter-spacing: -.03em;
+  margin: 0;
+  max-width: 100%;
+}
+.hero .hero-role {
+  font: 500 clamp(1.25rem, 3vw, 2.5rem)/1.2 var(--mono);
+  color: var(--ink);
+  text-shadow: 0 0 .42em color-mix(in srgb, var(--wing-light) 36%, transparent);
+  margin: .45em 0;
+}
+.hero .hero-motto {
+  font: 400 clamp(1.1rem, 2.5vw, 2.1rem)/1.15 var(--display);
+  color: var(--hero-h1-span-ink);
+  margin: .55em 0;
+}
+.hero .hero-name span { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
+.hero-readable { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-word { display: inline-block; white-space: nowrap; }
+.hero-letter { display: inline-block; }
+[data-butterfly] { isolation: isolate; }
+.flight-lane {
+  position: absolute; overflow: hidden; left: 0; right: 0;
+  pointer-events: none; z-index: -1; contain: layout paint;
+}
+.flight-lane svg {
+  display: block; position: absolute; top: 0; left: 0;
+  width: var(--butterfly-size); height: 100%; overflow: visible;
+  color: var(--wing-light);
+  filter: drop-shadow(0 0 var(--butterfly-glow) var(--wing-deep));
+}
+:root[data-theme="dark"] .flight-lane { mix-blend-mode: plus-lighter; }
+
+/* A clear flight path above each section keeps moving wings away from links. */
+.section[data-butterfly] {
+  --butterfly-size: clamp(136px, 17vw, 240px);
+  --flight-height: min(calc(var(--butterfly-size) * .528), calc(var(--section-space) - 8px));
+}
+.section[data-butterfly] .flight-lane { inset: 0 0 auto; height: var(--flight-height); }
+.section[data-butterfly] .flight-lane svg { height: auto; aspect-ratio: 116 / 76; width: min(var(--butterfly-size), calc(var(--flight-height) * 1.45)); }
+
+.section[data-butterfly] .flight-lane svg { max-width: 41%; }
+.section[data-butterfly] .flight-lane svg + svg { width: min(calc(var(--butterfly-size) * .77), calc(var(--flight-height) * 1.18)); }
+@media (max-width: 680px) {
+  .hero .specimen.small { display: block; width: 88px; left: 0; bottom: 11%; }
+}

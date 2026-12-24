@@ -1,0 +1,1106 @@
+/* Enhanced Cinematic Interactive About Me Section (standalone sample preview).
+   Preserves existing Aimate palette variables, layout, watermark-free cutout,
+   dark/light theme support, and restrained editorial motion design. */
+
+.about-stage-section {
+  /* 5-layer depth parallax tokens (set smoothly by rAF lerp) */
+  --p-bg-x: 0px;
+  --p-bg-y: 0px;
+  --p-dist-x: 0px;
+  --p-dist-y: 0px;
+  --p-type-x: 0px;
+  --p-type-y: 0px;
+  --p-port-x: 0px;
+  --p-port-y: 0px;
+
+  /* Scroll-exit choreography tokens (0 = resting in view, 1 = leaving toward Projects) */
+  --exit-john-x: 0px;
+  --exit-cabarles-x: 0px;
+  --exit-type-opacity: 1;
+
+  /* Portrait rim-light dynamic boost (0 = subtle idle, 1 = butterfly proximity / intro pulse) */
+  --rim-boost: 0;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(92px, 9vh, 128px) clamp(24px, 4.8vw, 84px) clamp(48px, 6vh, 80px);
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 1 (2px parallax): Subtle Grid + Faint Scrolling Code Background
+   -------------------------------------------------------------------------- */
+.about-bg-layer {
+  position: absolute;
+  inset: -8px;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(var(--p-bg-x), var(--p-bg-y), 0);
+}
+
+.about-subtle-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--sky-before-surface-image) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sky-before-surface-image) 1px, transparent 1px);
+  background-size: 38px 38px;
+  opacity: 0.72;
+}
+
+.about-code-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0 3vw;
+  overflow: hidden;
+  opacity: 0.08;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 35%, transparent 95%);
+}
+
+.about-code-col {
+  font: 11px/1.65 var(--mono);
+  color: var(--eyebrow-ink);
+  white-space: pre;
+  overflow: hidden;
+  will-change: transform;
+  animation: code-scroll var(--col-dur, 32s) linear infinite;
+  animation-delay: var(--col-delay, 0s);
+}
+
+.about-code-col:nth-child(even) {
+  animation-direction: reverse;
+  opacity: 0.7;
+}
+
+@keyframes code-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+.about-radial-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 36% 52% at 50% 56%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 72, 138, 0.13) 44%, transparent 74%),
+    radial-gradient(ellipse 68% 42% at 50% 94%, rgba(3, 8, 20, 0.72) 0%, transparent 65%);
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 2 (5px parallax): Small Distant Ambient Butterflies
+   -------------------------------------------------------------------------- */
+.about-distant-butterflies {
+  position: absolute;
+  inset: -12px;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(var(--p-dist-x), var(--p-dist-y), 0);
+}
+
+.about-wing {
+  position: absolute;
+  height: auto;
+  opacity: 0.34;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3));
+  will-change: transform;
+}
+
+.about-wing.wing-left {
+  width: clamp(66px, 6.8vw, 108px);
+  left: clamp(20%, 25vw, 29%);
+  top: 15%;
+  animation: about-wing-float-a 11.5s ease-in-out infinite;
+}
+
+.about-wing.wing-right {
+  width: clamp(54px, 5.4vw, 86px);
+  right: clamp(21%, 25vw, 29%);
+  top: 22%;
+  animation: about-wing-float-b 13.5s ease-in-out -3.5s infinite;
+}
+
+@keyframes about-wing-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-18deg) scale(1); }
+  50% { transform: translate3d(-10px, -14px, 0) rotate(-9deg) scale(1.03); }
+}
+
+@keyframes about-wing-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(22deg) scale(1); }
+  50% { transform: translate3d(12px, -11px, 0) rotate(13deg) scale(0.97); }
+}
+
+/* --------------------------------------------------------------------------
+   BUTTERFLY LIGHT TRAILS CANVAS + SIGNATURE LUMINOUS BLUE BUTTERFLY
+   -------------------------------------------------------------------------- */
+.about-trail-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.signature-butterfly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  width: clamp(64px, 5.6vw, 94px);
+  aspect-ratio: 460 / 325;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 650ms var(--ease-out);
+}
+
+.signature-butterfly[data-depth="back"] {
+  z-index: 3;
+  filter: brightness(0.86) blur(0.4px);
+}
+
+.signature-butterfly.is-active {
+  opacity: 1;
+}
+
+.bf-body-rig {
+  --flap-deg: 18deg;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 420px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.bf-aura {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 224, 255, 0.42) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 78%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.bf-wing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.bf-wing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.16) saturate(1.35) drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+}
+
+.bf-wing-left {
+  clip-path: inset(0 49.5% 0 0);
+  transform: rotateY(var(--flap-deg));
+}
+
+.bf-wing-right {
+  clip-path: inset(0 0 0 49.5%);
+  transform: rotateY(calc(var(--flap-deg) * -1));
+}
+
+.about-wing > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The butterfly DOM is retired: the signature koi is drawn on #about-trail-canvas. */
+.signature-butterfly,
+.about-distant-butterflies {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cut three narrow bands out of the wings, keeping the center body intact. */
+  :is(.signature-butterfly[data-wing-glitch] .bf-wing, .about-wing[data-wing-glitch]) {
+    --wing-body: linear-gradient(to right, transparent 44%, black 44% 56%, transparent 56%);
+    --wing-outer: linear-gradient(transparent 22%, black 22% 29%, transparent 29% 62%, black 62% 68%, transparent 68%);
+    --wing-middle: linear-gradient(transparent 42%, black 42% 50%, transparent 50%);
+  }
+
+  :is(.signature-butterfly[data-wing-glitch] .bf-wing, .about-wing[data-wing-glitch]) > img {
+    mask-image: var(--wing-body), linear-gradient(black 22%, transparent 22% 29%, black 29% 42%,
+      transparent 42% 50%, black 50% 62%, transparent 62% 68%, black 68%);
+  }
+
+  :is(.signature-butterfly[data-wing-glitch] .bf-wing, .about-wing[data-wing-glitch])::before,
+  :is(.signature-butterfly[data-wing-glitch] .bf-wing, .about-wing[data-wing-glitch])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("assets/butterfly.svg") center / contain no-repeat;
+    filter: drop-shadow(-2px 0 0 rgb(81 239 255 / 60%));
+    mask-image: var(--wing-outer), var(--wing-body);
+    mask-composite: subtract;
+    translate: 7% 0;
+  }
+
+  :is(.signature-butterfly[data-wing-glitch] .bf-wing, .about-wing[data-wing-glitch])::after {
+    mask-image: var(--wing-middle), var(--wing-body);
+    translate: -8% 0;
+  }
+}
+
+/* Edge Taglines */
+.about-edge-tag {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  margin: 0;
+  font: 11px/1.3 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted) 72%, transparent);
+  writing-mode: vertical-rl;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-edge-tag.tag-left {
+  left: clamp(12px, 1.5vw, 26px);
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.about-edge-tag.tag-right {
+  right: clamp(12px, 1.5vw, 26px);
+  transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   MAIN GRID STAGE (Symmetric 3-Column Desktop Grid)
+   -------------------------------------------------------------------------- */
+.about-canvas-grid {
+  position: relative;
+  z-index: 2;
+  width: min(1780px, 100%);
+  margin-inline: auto;
+  min-height: calc(100vh - 180px);
+  display: grid;
+  grid-template-columns: minmax(270px, 440px) minmax(320px, 1fr) minmax(270px, 440px);
+  grid-template-areas: "left center right";
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 40px);
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 3 (10px parallax): SPLIT FLOATING TYPOGRAPHY (JOHN left, CABARLES right)
+   -------------------------------------------------------------------------- */
+.about-name-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-name-parallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform: translate3d(var(--p-type-x), var(--p-type-y), 0);
+}
+
+/* Mathematically dead-centered container holding both split floating words */
+.about-name-center-row {
+  --row-sx: 0.56;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.24em;
+  font-size: clamp(6rem, 17.8vw, 340px);
+  transform: translate3d(-50%, -50%, 0) scaleX(var(--row-sx));
+  transform-origin: center center;
+  white-space: nowrap;
+}
+
+.about-word-wrap {
+  position: relative;
+  opacity: var(--exit-type-opacity);
+  will-change: transform, opacity;
+}
+
+.about-word-scroll {
+  will-change: transform;
+}
+
+.word-john .about-word-scroll {
+  transform: translate3d(var(--exit-john-x), 0, 0);
+}
+
+.word-cabarles .about-word-scroll {
+  transform: translate3d(var(--exit-cabarles-x), 0, 0);
+}
+
+/* Independent opposite vertical floating (JOHN up, CABARLES down, 8-15px amplitude, 6-10s cycles) */
+.about-word-float {
+  will-change: transform;
+}
+
+.about-word-float.float-up {
+  animation: word-float-up 7.8s ease-in-out infinite;
+}
+
+.about-word-float.float-down {
+  animation: word-float-down 8.6s ease-in-out infinite;
+}
+
+@keyframes word-float-up {
+  0%, 100% { transform: translate3d(0, 11px, 0); }
+  50%      { transform: translate3d(0, -13px, 0); }
+}
+
+@keyframes word-float-down {
+  0%, 100% { transform: translate3d(0, -12px, 0); }
+  50%      { transform: translate3d(0, 12px, 0); }
+}
+
+.about-word-text {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: "Bodoni MT", "Didot", "Times New Roman", Georgia, var(--display), serif;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Individual letter spans: staggered organic float + spring cursor/butterfly illumination */
+.about-char {
+  display: inline-block;
+  --lx: 0px;
+  --ly: 0px;
+  --lrot: 0deg;
+  --lglow: 0;
+}
+
+.char-float {
+  display: inline-block;
+  will-change: transform;
+  animation: letter-organic-drift calc(6.4s + var(--i) * 0.45s) ease-in-out calc(var(--i) * -0.95s) infinite;
+}
+
+@keyframes letter-organic-drift {
+  0%, 100% { transform: translate3d(0, 3px, 0); }
+  50%      { transform: translate3d(0, -3.5px, 0); }
+}
+
+.char-spring {
+  display: inline-block;
+  will-change: transform;
+  transform: translate3d(var(--lx), var(--ly), 0) rotate(var(--lrot));
+  color: rgba(186, 232, 255, calc(0.11 + var(--lglow) * 0.24));
+  -webkit-text-stroke: 1.5px rgba(170, 224, 255, calc(0.38 + var(--lglow) * 0.56));
+  text-shadow:
+    0 0 calc(20px + var(--lglow) * 28px) rgba(56, 189, 248, calc(0.10 + var(--lglow) * 0.62)),
+    0 0 calc(8px * var(--lglow)) rgba(186, 240, 255, calc(var(--lglow) * 0.68));
+}
+
+/* Theme-switch style ink-invert & stepped strip glitch on JOHN & CABARLES */
+.about-stage-section[data-ink-glitch="true"] .about-word-text {
+  animation: name-ink-strips var(--ink-dur, 360ms) steps(1, end) both;
+}
+
+.about-stage-section[data-ink-glitch="true"] .char-spring {
+  animation: name-ink-invert var(--ink-dur, 360ms) steps(1, end) both;
+}
+
+.about-char.is-ink-flicker .char-spring {
+  color: #f5fbff !important;
+  -webkit-text-stroke: 1.6px #38bdf8 !important;
+  text-shadow: 0 0 26px rgba(186, 240, 255, 0.88), 0 0 42px rgba(56, 189, 248, 0.55) !important;
+}
+
+@keyframes name-ink-strips {
+  0%, 100% {
+    filter: none;
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    filter: grayscale(1) contrast(1.8);
+    transform: translate3d(var(--ink-shift, 12px), 0, 0);
+  }
+  36% {
+    filter: grayscale(1) contrast(2) brightness(1.35);
+    transform: translate3d(calc(var(--ink-shift, 12px) * -1), -2px, 0);
+  }
+  52% {
+    filter: grayscale(1) contrast(1.7);
+    transform: translate3d(calc(var(--ink-shift, 12px) * 0.6), 1px, 0);
+  }
+  72% {
+    filter: none;
+    transform: translate3d(calc(var(--ink-shift, 12px) * -0.35), 0, 0);
+  }
+}
+
+@keyframes name-ink-invert {
+  0%, 100% {
+    color: rgba(186, 232, 255, calc(0.11 + var(--lglow) * 0.24));
+    -webkit-text-stroke-color: rgba(170, 224, 255, calc(0.38 + var(--lglow) * 0.56));
+  }
+  34%, 50% {
+    /* Stark white-theme-switch negative invert flash */
+    color: #f5f9ff;
+    -webkit-text-stroke-color: #030814;
+    text-shadow: 0 0 28px rgba(245, 250, 255, 0.72);
+  }
+  52%, 68% {
+    color: rgba(240, 248, 255, 0.36);
+    -webkit-text-stroke-color: #dff6ff;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 4 (3px parallax): UNCHANGED PORTRAIT + ELECTRIC-BLUE CONTOUR RIM & SWEEP
+   -------------------------------------------------------------------------- */
+.about-portrait-stage {
+  grid-area: center;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  align-self: end;
+  pointer-events: none;
+}
+
+.about-portrait-parallax {
+  will-change: transform;
+  transform: translate3d(var(--p-port-x), var(--p-port-y), 0);
+}
+
+.about-portrait-rig {
+  position: relative;
+  height: min(46vw, 74vh, 800px);
+  aspect-ratio: 617 / 628;
+  max-width: 100%;
+  /* Preserve existing smooth bottom fade */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  will-change: transform, opacity;
+}
+
+/* Both rim layers sit behind the photo. Build the light from the PNG's
+   alpha so no full-frame cyan flood ever needs compositing. */
+.about-rim-contour,
+.about-rim-sweep-img {
+  filter: drop-shadow(0 0 1px #5cd4ff) drop-shadow(0 0 2px #5cd4ff)
+          drop-shadow(0 0 4px rgb(92 212 255 / 65%));
+}
+
+.about-rim-contour {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: calc(0.54 + var(--rim-boost) * 0.46);
+  transition: opacity 220ms ease;
+}
+
+/* Occasional animated light sweep gliding smoothly along the outer silhouette contour */
+.about-rim-sweep-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    118deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 255, 255, 0.95) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    118deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 255, 255, 0.95) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  -webkit-mask-size: 260% 260%;
+  mask-size: 260% 260%;
+  -webkit-mask-position: 120% 120%;
+  mask-position: 120% 120%;
+  animation: rim-contour-sweep 8.2s ease-in-out infinite;
+}
+
+.about-rim-sweep-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+@keyframes rim-contour-sweep {
+  0%, 62% {
+    -webkit-mask-position: 125% 125%;
+    mask-position: 125% 125%;
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    -webkit-mask-position: -35% -35%;
+    mask-position: -35% -35%;
+    opacity: 0;
+  }
+}
+
+.about-cutout-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter:
+    drop-shadow(0 0 18px rgba(56, 189, 248, 0.24))
+    drop-shadow(0 16px 32px rgba(3, 8, 20, 0.68));
+}
+
+/* Theme-switch style ink-glitch overlays on the portrait cutout (mirrors theme.css strips + invert flash) */
+.about-ink-strip,
+.about-ink-invert {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.about-ink-strip-a {
+  z-index: 3;
+  filter: grayscale(1) contrast(1.75) brightness(1.1);
+  clip-path: polygon(
+    0 18%, 100% 18%, 100% 23%, 0 23%,
+    0 48%, 100% 48%, 100% 54%, 0 54%,
+    0 73%, 100% 73%, 100% 77%, 0 77%
+  );
+}
+
+.about-ink-strip-b {
+  z-index: 3;
+  filter: grayscale(1) contrast(1.85) invert(1);
+  clip-path: polygon(
+    0 29%, 100% 29%, 100% 34%, 0 34%,
+    0 60%, 100% 60%, 100% 65%, 0 65%
+  );
+}
+
+.about-ink-invert {
+  z-index: 4;
+  /* Exact white-theme-switch negative invert look from theme.css */
+  filter: grayscale(1) contrast(1.65) invert(1);
+}
+
+.about-stage-section[data-ink-glitch="true"] .about-ink-strip-a {
+  animation: portrait-ink-strip-a var(--ink-dur, 360ms) steps(1, end) both;
+}
+
+.about-stage-section[data-ink-glitch="true"] .about-ink-strip-b {
+  animation: portrait-ink-strip-b var(--ink-dur, 360ms) steps(1, end) both;
+}
+
+.about-stage-section[data-ink-glitch="true"] .about-ink-invert {
+  animation: portrait-ink-invert var(--ink-dur, 360ms) steps(1, end) both;
+}
+
+@keyframes portrait-ink-strip-a {
+  0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  16%      { opacity: 0.95; transform: translate3d(var(--ink-shift, 10px), 0, 0); }
+  34%      { opacity: 0; }
+  58%      { opacity: 0.92; transform: translate3d(calc(var(--ink-shift, 10px) * -0.8), 0, 0); }
+  76%      { opacity: 0; }
+}
+
+@keyframes portrait-ink-strip-b {
+  0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  26%      { opacity: 0.9; transform: translate3d(calc(var(--ink-shift, 10px) * -1), 0, 0); }
+  48%      { opacity: 0; }
+  66%      { opacity: 0.85; transform: translate3d(calc(var(--ink-shift, 10px) * 0.7), 0, 0); }
+  80%      { opacity: 0; }
+}
+
+@keyframes portrait-ink-invert {
+  0%, 100% { opacity: 0; }
+  36%, 49% { opacity: 0.96; }
+  50%      { opacity: 0; }
+}
+
+/* Preserved subtle scanline texture + brief ink grain masked strictly to the silhouette */
+.about-cutout-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url("assets/john-cutout.png");
+  mask-image: url("assets/john-cutout.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.about-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(3, 8, 20, 0.22) 2px 4px
+  );
+  opacity: 0.68;
+}
+
+.about-ink-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.about-stage-section[data-ink-glitch="true"] .about-ink-grain {
+  animation: portrait-ink-grain var(--ink-dur, 360ms) steps(2, end) both;
+}
+
+@keyframes portrait-ink-grain {
+  0%, 100% { opacity: 0; }
+  20%, 72% { opacity: 0.28; }
+}
+
+/* --------------------------------------------------------------------------
+   FOREGROUND SIDE TEXT & BUTTONS (Stable 0px parallax, protected readability)
+   -------------------------------------------------------------------------- */
+.about-side {
+  position: relative;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.about-side-left {
+  grid-area: left;
+  align-self: center;
+  max-width: 440px;
+}
+
+.about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(11px, 0.72vw, 13px);
+  letter-spacing: 0.14em;
+}
+
+.about-kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.about-side-left h2 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 650;
+  text-wrap: balance;
+  font-size: clamp(36px, 3.65vw, 66px);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  margin: 16px 0 0;
+  color: var(--ink);
+  text-shadow: 0 4px 24px rgba(3, 8, 20, 0.85);
+}
+
+.about-side-left h2 em {
+  display: block;
+  font: italic 1.05em/1 Georgia, serif;
+  color: var(--accent);
+}
+
+.about-lead {
+  margin-top: 24px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.32vw, 23px);
+  line-height: 1.48;
+  text-shadow: 0 2px 18px rgba(3, 8, 20, 0.9);
+}
+
+.about-body {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: clamp(15.5px, 1.02vw, 18px);
+  line-height: 1.62;
+  text-shadow: 0 2px 18px rgba(3, 8, 20, 0.92);
+}
+
+.about-side-right {
+  grid-area: right;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
+}
+
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin: 0;
+  padding: 28px 0;
+  border-block: 1px solid color-mix(in srgb, var(--line) 85%, var(--accent) 15%);
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-stat dt {
+  font: clamp(12px, 0.78vw, 14px)/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow-ink);
+}
+
+.about-stat dd {
+  margin: 0;
+  font-size: clamp(20px, 1.55vw, 29px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: 0 2px 16px rgba(3, 8, 20, 0.85);
+}
+
+.about-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 38px;
+}
+
+.about-cta-group .button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: clamp(15px, 1vw, 18px);
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT THEME SUPPORT (preserves clean contrast & blue atmosphere)
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] .about-radial-glow {
+  background: radial-gradient(ellipse 38% 52% at 50% 56%, rgba(56, 189, 248, 0.18) 0%, rgba(19, 79, 112, 0.06) 48%, transparent 74%);
+}
+
+:root[data-theme="light"] .char-spring {
+  color: rgba(19, 79, 112, calc(0.06 + var(--lglow) * 0.16));
+  -webkit-text-stroke: 1.4px rgba(19, 79, 112, calc(0.28 + var(--lglow) * 0.56));
+  text-shadow: 0 0 calc(16px * var(--lglow)) rgba(2, 132, 199, calc(var(--lglow) * 0.42));
+}
+
+:root[data-theme="light"] .about-cutout-img {
+  filter:
+    drop-shadow(0 0 14px rgba(2, 132, 199, 0.22))
+    drop-shadow(0 14px 26px rgba(14, 40, 61, 0.18));
+}
+
+:root[data-theme="light"] .about-rim-contour {
+  opacity: calc(0.42 + var(--rim-boost) * 0.48);
+}
+
+:root[data-theme="light"] .bf-wing img {
+  filter: saturate(1.25) contrast(1.08) drop-shadow(0 2px 8px rgba(19, 79, 112, 0.32));
+}
+
+:root[data-theme="light"] .about-side-left h2,
+:root[data-theme="light"] .about-lead,
+:root[data-theme="light"] .about-body,
+:root[data-theme="light"] .about-stat dd {
+  text-shadow: 0 1px 12px rgba(245, 245, 245, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   SCROLL-BASED CINEMATIC ENTRANCE (JOHN left, CABARLES right, Portrait rise)
+   -------------------------------------------------------------------------- */
+/* The foreground follows the viewport in both directions, including hash jumps. */
+.about-name-stage {
+  opacity: .48;
+  mask-image: linear-gradient(90deg, transparent, black 32% 68%, transparent);
+}
+.about-word-wrap { opacity: var(--exit-type-opacity); }
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-ambient-paused]) .about-portrait-rig {
+    opacity: var(--reveal, 1);
+    transform: translateY(calc((1 - var(--reveal, 1)) * 36px));
+    mask-image: linear-gradient(to bottom, black calc(84% * var(--reveal, 1)), transparent calc(28% + 72% * var(--reveal, 1)));
+  }
+  body:not([data-ambient-paused]) .about-side:not(:focus-within) > * {
+    --phase: clamp(0, var(--reveal, 1) * 1.5 - var(--lag, 0), 1);
+    transform: translateY(calc((1 - var(--phase)) * 22px));
+    opacity: var(--phase);
+  }
+  .about-side > :nth-child(2) { --lag: .14; }
+  .about-side > :nth-child(3) { --lag: .32; }
+  .about-side > :nth-child(4) { --lag: .5; }
+}
+
+/* Pause ambient CSS animations when portfolio motion toggle is paused */
+body[data-ambient-paused] .about-code-col,
+body[data-ambient-paused] .about-wing,
+body[data-ambient-paused] .about-word-float,
+body[data-ambient-paused] .char-float,
+body[data-ambient-paused] .about-rim-sweep-mask {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS: Desktop -> Tablet (834px) -> Mobile (390px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1360px) {
+  .about-edge-tag {
+    display: none;
+  }
+
+  .about-canvas-grid {
+    grid-template-columns: minmax(230px, 330px) minmax(280px, 1fr) minmax(230px, 330px);
+  }
+
+  .about-portrait-rig {
+    height: min(40vw, 66vh, 660px);
+  }
+
+  .about-name-center-row {
+    font-size: clamp(4.8rem, 15.6vw, 240px);
+  }
+
+  .about-side-left h2 {
+    font-size: clamp(32px, 3.2vw, 48px);
+  }
+
+  .about-lead {
+    font-size: clamp(16px, 1.3vw, 19px);
+  }
+
+  .about-stat dd {
+    font-size: clamp(16px, 1.35vw, 20px);
+  }
+
+  .about-cta-group .button {
+    min-height: 50px;
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 960px) {
+  .about-stage-section {
+    min-height: auto;
+    padding: 88px 20px 64px;
+    display: block;
+  }
+
+  .about-code-bg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    opacity: 0.055;
+  }
+
+  .about-canvas-grid {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "name"
+      "center"
+      "left"
+      "right";
+    gap: 28px;
+    justify-items: center;
+  }
+
+  /* Stack split words cleanly above the portrait on tablet/mobile */
+  .about-name-stage {
+    opacity: .85;
+    mask-image: none;
+    position: relative;
+    inset: auto;
+    grid-area: name;
+    width: 100%;
+    padding-top: 8px;
+    overflow: hidden;
+  }
+
+  .about-name-center-row {
+    --row-sx: 0.84;
+    position: relative;
+    left: auto;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(3.1rem, 14.5vw, 5.8rem);
+    transform: scaleX(var(--row-sx));
+  }
+
+  .about-word-wrap {
+    position: relative;
+    transform: none;
+  }
+
+  /* Simplify vertical float amplitude on smaller screens */
+  @keyframes word-float-up {
+    0%, 100% { transform: translate3d(0, 5px, 0); }
+    50%      { transform: translate3d(0, -6px, 0); }
+  }
+
+  @keyframes word-float-down {
+    0%, 100% { transform: translate3d(0, -5px, 0); }
+    50%      { transform: translate3d(0, 6px, 0); }
+  }
+
+  .about-portrait-stage {
+    width: 100%;
+    margin-top: -22px;
+    align-self: center;
+  }
+
+  .about-portrait-rig {
+    height: auto;
+    width: min(86vw, 360px);
+  }
+
+  .signature-butterfly {
+    width: clamp(50px, 12vw, 68px);
+  }
+
+  .about-wing.wing-left {
+    left: 4%;
+    top: 15%;
+    width: 58px;
+  }
+
+  .about-wing.wing-right {
+    right: 4%;
+    top: 21%;
+    width: 48px;
+  }
+
+  .about-side-left,
+  .about-side-right {
+    max-width: 100%;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .about-side-left h2 {
+    font-size: clamp(34px, 8.8vw, 48px);
+  }
+
+  .about-lead {
+    font-size: 18px;
+  }
+
+  .about-body {
+    font-size: 15.5px;
+  }
+
+  .about-stats {
+    gap: 20px;
+    padding: 22px 0;
+  }
+
+  .about-stat dd {
+    font-size: 19px;
+  }
+
+  .about-cta-group .button {
+    min-height: 50px;
+    font-size: 15px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ACCESSIBILITY: prefers-reduced-motion disables motion cleanly
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .about-code-col,
+  .about-wing,
+  .about-word-float,
+  .char-float,
+  .about-rim-sweep-mask {
+    animation: none !important;
+  }
+
+  .about-rim-sweep-mask,
+  .about-trail-canvas,
+  .about-ink-strip,
+  .about-ink-invert,
+  .about-ink-grain {
+    display: none !important;
+  }
+
+  .about-bg-layer,
+  .about-distant-butterflies,
+  .about-name-parallax,
+  .about-portrait-parallax,
+  .about-word-scroll,
+  .char-spring {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-stage-section.is-armed .word-john,
+  .about-stage-section.is-armed .word-cabarles,
+  .about-stage-section.is-armed .about-portrait-rig,
+  .about-stage-section.is-armed .about-side-left,
+  .about-stage-section.is-armed .about-side-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

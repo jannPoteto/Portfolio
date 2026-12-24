@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boja — Original project</title><link rel="stylesheet" href="project.css"></head>
-<body><header><a href="../index.html#projects">← Back to portfolio</a><span>John Cabarles · Selected projects</span></header><main>
-<p class="eyebrow">Team project · Original Figma prototype</p><h1>Boja</h1><p class="lead">A team design project exploring law-office workflows, including booking, staff workspaces, and role-based office administration.</p><aside class="notice">The original team prototype currently requires Figma access. A separate public concept demo is available with fictional data. That sample concept is not the team’s original application or approved interface.</aside>
-<nav class="actions" aria-label="Boja project links"><a href="https://www.figma.com/proto/uamULRxxnWZufJqqP7SXBZ?node-id=520-3&amp;page-id=520%3A2&amp;starting-point-node-id=520%3A3&amp;scaling=scale-down-width&amp;content-scaling=fixed">Open original booking prototype · Figma access required ↗</a><a href="../previews/boja.html">Try separate sample concept ↗</a></nav>
-
-<section aria-labelledby="scope"><h2 id="scope">Project scope</h2><ul><li>Client booking experience</li><li>Staff and administrative workflows</li><li>Role-based workspace design</li></ul></section>
-</main><footer>Original project materials and separate sample demos are identified above.</footer></body></html>
+<html lang="en" data-theme="dark"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030814"><meta name="description" content="Explore practical web applications and team projects by John Cabarles, a Computer Science student in the Philippines.">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#030814" : "#f5f5f5";
+    })();
+  </script>
+  <link rel="stylesheet" href="../palette.css"><link rel="stylesheet" href="../theme.css"><script defer src="../theme.js"></script>
+  <title>Boja — John Cabarles</title><link rel="icon" href="../favicon.svg">
+  <link rel="preload" href="../assets/fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="shell bar"><a class="brand" href="../index.html#home" aria-label="John Cabarles home"><span class="mark">JC</span><span>John Cabarles</span></a><div class="nav-pill"><button type="button" aria-label="Navigation menu" class="menu" aria-controls="nav" aria-expanded="false" hidden><span aria-hidden="true">☰</span></button><nav id="nav" aria-label="Main navigation"><span class="nav-indicator" aria-hidden="true"></span><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#certificates">Certificates</a><a href="../index.html#contact">Contact</a></nav><span class="nav-divider" aria-hidden="true"></span></div></div></header>
+<main class="shell detail" id="main"><a class="back" href="../index.html#projects">← Selected work</a><p class="kicker">Team project / Concept</p>
+<h1>Boja<span>.</span></h1><p class="detail-intro">Explore a fictional case workspace that connects cases, documents, and deadlines.</p><div class="actions"><a class="button primary" href="../previews/boja.html">Try demo <span aria-hidden="true">↗</span></a><a class="button " href="../previews/boja-overview.html">Concept overview <span aria-hidden="true">↗</span></a></div>
+<figure class="detail-preview boja"><img class="capture" loading="lazy" src="../assets/boja-demo.webp" alt="Screenshot of the Boja browser demo"><figcaption>Interactive concept demo with fictional cases</figcaption></figure>
+<div class="detail-grid"><article><h2>Purpose</h2><p>Try a concept for organizing a law office’s case records. Each sample document and deadline belongs to a case. The public workspace uses fictional data.</p><h2>My contribution</h2><p>I contributed Python validation for required metadata and local page links in the team’s documentation vault, with automated tests and GitHub Actions checks.</p></article><aside><h2>Technologies</h2><p>Python · GitHub Actions · JavaScript (demo)</p></aside></div></main><footer class="shell footer"><a class="brand" href="../index.html#home" aria-label="John Cabarles home"><span class="mark">JC</span><span>John Cabarles</span></a><small>© 2026 John Cabarles</small><a href="../index.html#home">Back to top ↑</a></footer></body></html>

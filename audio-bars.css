@@ -1,0 +1,54 @@
+/* Full-Side White Ink-Glitch Piano Audio Bars
+   Uses portfolio theme tokens (--audio-bass, [data-theme])
+   and sits cleanly inside the z-index ladder:
+     25 = #audio-bars-canvas (non-blocking fixed overlay, pointer-events: none)
+     38 = .scroll-rail (right-edge scroll line above canvas)
+*/
+
+:root {
+  --audio-bass: 0;
+}
+
+/* Fixed full-viewport canvas — never blocks clicks or scroll */
+#audio-bars-canvas,
+.audio-bars-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* --------------------------------------------------------------------------
+   SUBTLE GPU-ONLY BASS PULSE ON LOGO & BUTTERFLIES
+   Strictly guarded by prefers-reduced-motion: no-preference.
+   At --audio-bass: 0 (muted / idle), every element stays at baseline.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-ambient-paused]) .topbar .brand .mark {
+    transform: scale(calc(1 + var(--audio-bass, 0) * 0.055));
+    box-shadow:
+      0 0 calc(var(--audio-bass, 0) * 16px) rgba(226, 240, 255, calc(var(--audio-bass, 0) * 0.55)),
+      0 0 calc(var(--audio-bass, 0) * 24px) rgba(56, 189, 248, calc(var(--audio-bass, 0) * 0.28));
+    will-change: transform;
+  }
+
+  :root[data-theme="light"] body:not([data-ambient-paused]) .topbar .brand .mark {
+    box-shadow:
+      0 0 calc(var(--audio-bass, 0) * 12px) rgba(10, 10, 10, calc(var(--audio-bass, 0) * 0.24)),
+      0 0 calc(var(--audio-bass, 0) * 18px) rgba(2, 132, 199, calc(var(--audio-bass, 0) * 0.22));
+  }
+
+  body:not([data-ambient-paused]) .signature-butterfly .bf-aura {
+    transform: scale(calc(1 + var(--audio-bass, 0) * 0.16));
+    opacity: calc(0.88 + var(--audio-bass, 0) * 0.12);
+    will-change: transform, opacity;
+  }
+
+  body:not([data-ambient-paused]) .about-distant-butterflies .about-wing {
+    scale: calc(1 + var(--audio-bass, 0) * 0.08);
+    opacity: calc(0.34 + var(--audio-bass, 0) * 0.18);
+  }
+}

@@ -1,105 +1,240 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#030814">
-  <meta name="description" content="John Cabarles is a Computer Science student building web applications with JavaScript, PHP, Python, and MySQL. Explore his productivity, enrollment, and digital safety projects.">
-  <title>John Cabarles — Aimate Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script src="script.js?v=5" defer></script>
-  <link rel="stylesheet" href="chat.css?v=2">
-  <script type="module" src="chat-widget.mjs?v=5"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="world" aria-hidden="true">
-    <div class="video-plane">
-      <img class="poster" src="assets/poster.jpg" alt="">
-      <video id="background-video" muted loop playsinline preload="auto" poster="assets/poster.jpg" data-src="assets/Aimate.mp4"></video>
-    </div>
-    <div class="shade"></div><div class="bloom"></div><div class="vignette"></div>
-    <div class="mist mist-a"></div><div class="mist mist-b"></div>
-    <canvas id="atmosphere"></canvas><div class="grain"></div>
+<html lang="en" data-theme="dark"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030814"><meta name="description" content="John Cabarles builds web applications, applied AI workflows, and defensive cybersecurity tools. Explore CABUS, Student Enrollment (SEIS), and Pauseglass.">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#030814" : "#f5f5f5";
+    })();
+  </script>
+  <link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="theme.css"><script defer src="theme.js"></script>
+  <title>John Cabarles — AI, Cybersecurity &amp; Web Engineering</title><link rel="icon" href="favicon.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const family of ['archivo-black', 'dm-sans', 'ibm-plex-mono']) {
+        const font = document.createElement('link');
+        font.rel = 'preload';
+        font.as = 'font';
+        font.crossOrigin = 'anonymous';
+        font.href = 'assets/fonts/' + family + '.ttf';
+        document.head.append(font);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atmosphere-cinema.css">
+  <link rel="stylesheet" href="chat.css"><script defer src="script.js"></script><script type="module" src="chat-widget.mjs"></script>
+  <link rel="stylesheet" href="butterflies.css"><script defer src="butterflies.js"></script>
+  <link rel="stylesheet" href="about-cinema.css"><script defer src="about-cinema.js"></script>
+  <script defer src="currents.js"></script>
+  <link rel="stylesheet" href="hero-cinema.css"><script defer blocking="render" src="hero-cinema.js"></script>
+  <link rel="stylesheet" href="sections-cinema.css">
+  <link rel="stylesheet" href="scroll-line.css"><script defer src="scroll-line.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="shell bar"><a class="brand" href="#home" aria-label="John Cabarles home"><span class="mark">JC</span><span>John Cabarles</span></a><div class="nav-pill"><button type="button" aria-label="Navigation menu" class="menu" aria-controls="nav" aria-expanded="false" hidden><span aria-hidden="true">☰</span></button><nav id="nav" aria-label="Main navigation"><span class="nav-indicator" aria-hidden="true"></span><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav><span class="nav-divider" aria-hidden="true"></span></div></div></header>
+<div class="portfolio-page">
+  <div class="cinema-atmosphere" id="cinema-atmosphere" aria-hidden="true">
+    <div class="atmos-base"></div>
+    <div class="atmos-glow-a"></div>
+    <div class="atmos-glow-b"></div>
+    <div class="atmos-haze"></div>
+    <div class="atmos-vignette"></div>
   </div>
-
-  <header class="header shell">
-    <a class="brand" href="#home" aria-label="John Cabarles portfolio home"><span class="brand-mark">JC</span><span class="brand-name">JOHN CABARLES</span><span>.</span></a>
-    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav>
-  </header>
-
-  <main id="main">
-    <section class="hero shell" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">JOHN CABARLES / COMPUTER SCIENCE STUDENT</p>
-        <h1>IDEAS INTO<br><span>EXPERIENCE.</span></h1>
-        <p class="lede">I build practical web applications that turn complex workflows into clear, usable experiences—from personal productivity to student administration and digital safety.</p>
-        <div class="actions"><a class="button primary" href="#projects">Explore my projects</a><a href="https://github.com/ling-cosmos" target="_blank" rel="noreferrer">Explore my GitHub →</a></div>
-      </div>
-      <div class="hero-foot"><span>Based in the Philippines · Open to learning</span><a href="#about">Scroll to discover ↓</a><button id="motion-toggle" aria-pressed="false">Motion on</button></div>
-    </section>
-
-    <section class="section shell" id="about">
-      <header class="section-head reveal"><h2>PRACTICAL SKILLS.<br><span>PURPOSEFUL WORK.</span></h2><p>My projects connect interface design, application logic, and structured data. I focus on making everyday tasks easier to navigate, understand, and complete.</p></header>
-      <div class="feature-grid">
-        <article class="glass reveal"><b>01</b><h3>WEB<br>INTERFACES.</h3><p>I use HTML, CSS, JavaScript, and Bootstrap to structure content, create responsive layouts, and make interactions easier to follow.</p></article>
-        <article class="glass reveal"><b>02</b><h3>APPLICATIONS<br>& DATA.</h3><p>PHP, Python, Java, and MySQL form my foundation for application logic, record management, and workflows that connect the interface to data.</p></article>
-        <article class="glass reveal"><b>03</b><h3>ITERATE<br>WITH INTENT.</h3><p>I use Git and GitHub to track changes and manage project code, refining each build as I learn and identify opportunities to improve.</p></article>
-      </div>
-    </section>
-
-    <section class="section shell" id="skills">
-      <header class="section-head reveal"><h2>TOOLS THAT<br><span>SHAPE IDEAS.</span></h2><p>A growing toolkit for building interfaces, working with data, and managing code. These technologies support my coursework and practical projects.</p></header>
-      <ul class="skill-strip reveal" aria-label="Technical tools and skills">
-        <li><small>01</small><strong>HTML</strong></li><li><small>02</small><strong>CSS</strong></li><li><small>03</small><strong>Java</strong></li><li><small>04</small><strong>Bootstrap</strong></li><li><small>05</small><strong>Git</strong></li>
-        <li><small>06</small><strong>JavaScript</strong></li><li><small>07</small><strong>PHP</strong></li><li><small>08</small><strong>Python</strong></li><li><small>09</small><strong>MySQL</strong></li><li><small>10</small><strong>GitHub</strong></li>
-      </ul>
-    </section>
-
-    <section class="section collection" id="projects">
-      <header class="section-head shell reveal"><h2>SELECTED<br><span>PROJECTS.</span></h2><p>Explore the original applications, interfaces, and team prototypes. Each project identifies its live app, source code, and any separate sample demo.</p></header>
-      <div class="gallery">
-        <article class="project-entry"><a class="clip project-clip reveal" href="https://cabus-tracker.repulse-coach-worker.workers.dev/" aria-label="Open original CABUS application"><img src="assets/CABUS.svg" alt="CABUS four-in-one tracker dashboard"><span><em>ORIGINAL LIVE APP · ACCOUNT REQUIRED</em>CABUS<small>Goals, tasks, fitness, and expenses <i>Open app ↗</i></small></span></a><div class="project-links"><a href="previews/cabus/index.html">Try sample demo ↗</a><a href="https://github.com/ling-cosmos/cabus">Source code ↗</a></div></article>
-        <article class="project-entry"><a class="clip project-clip reveal" href="https://seis-react-app.vercel.app/" aria-label="Open SEIS application, account required"><img src="assets/seis-current.jpg" alt="Current blue SEIS dashboard with course capacity and enrollment summaries"><span><em>REACT · NEXT.JS · SUPABASE</em>STUDENT ENROLLMENT<small>Students, courses, reports, and assistant <i>Open app ↗</i></small></span></a><div class="project-links"><a href="https://github.com/ling-cosmos/Student-Enrollment-Information-System">GitHub · private repository ↗</a><a href="projects/seis.html">Project details ↗</a></div></article>
-        <article class="project-entry"><a class="clip project-clip reveal" href="https://ling-cosmos.github.io/scamsignal/" aria-label="Try the painterly ScamSignal demo"><img src="assets/scamsignal-painterly.webp" alt="ScamSignal’s painted magnifying glass revealing a red hook beneath a sample message" width="1440" height="900" loading="lazy"><span><em>PAINTERLY INTERACTIVE DEMO</em>SCAMSIGNAL<small>Message scanner and twelve illustrated scam tricks <i>Try demo ↗</i></small></span></a><div class="project-links"><a href="projects/scamsignal.html">Project details ↗</a><a href="https://github.com/ling-cosmos/scamsignal">Source code ↗</a></div></article>
-        <article class="project-entry"><a class="clip project-clip reveal" href="https://alaga-portfolio.vercel.app/" aria-label="Open original Alaga team application"><img src="assets/alaga-original.jpg?v=2" alt="Original Alaga app with a synthetic patient’s recorded dose" loading="lazy"><span><em>ORIGINAL TEAM APP · LIVE WEB DEMO</em>ALAGA<small>Medicines, schedules, and shared care <i>Open app ↗</i></small></span></a><div class="project-links"><a href="previews/alaga-screenshots.html">Android screens ↗</a><a href="projects/alaga.html">Project details ↗</a></div></article>
-        <article class="project-entry"><a class="clip project-clip reveal" href="projects/boja.html" aria-label="View original Boja team prototype details"><img src="assets/Boja.svg" alt="Illustration of the Boja office-workflow concept" loading="lazy"><span><em>TEAM FIGMA PROTOTYPE · ACCESS REQUIRED</em>BOJA<small>Law-office workflow design <i>View project ↗</i></small></span></a><div class="project-links"><a href="previews/boja.html">Separate sample concept ↗</a></div></article>
-        <a class="clip project-clip reveal" href="previews/chatbot.html" aria-label="Try Client Chatbot interactive demo"><img src="assets/Chatbot.svg" alt="Client Chatbot interface with portfolio questions and project inquiry options" loading="lazy"><span><em>INTERACTIVE DEMO</em>CLIENT CHATBOT<small>Portfolio FAQs and client inquiries <i>Try demo ↗</i></small></span></a>
-      </div>
-    </section>
-
-    <section class="section shell" id="certificates" aria-labelledby="certificates-title">
-      <header class="section-head reveal"><h2 id="certificates-title">LEARNING WITH<br><span>CREDENTIALS.</span></h2><p>A formal milestone in my database learning, alongside the practical skills developed through my academic and personal projects.</p></header>
-      <article class="certificate-card glass reveal">
-        <a class="certificate-preview" href="assets/cabarles-databases-certificate.pdf" target="_blank" rel="noreferrer" aria-label="View John Cabarles’ Databases certificate PDF"><img src="assets/cabarles-databases-certificate.png" alt="Information Technology Specialist certificate in Databases awarded to Cabarles John Jobert Laranang on March 6, 2026" width="1400" height="1082" loading="lazy"></a>
-        <div class="certificate-copy"><p class="eyebrow">INFORMATION TECHNOLOGY SPECIALIST</p><h3>Databases</h3><p class="certificate-provider">Certiport · A Pearson VUE business</p><p>Completed the certification requirements for Databases, supporting my continued development in database management and applications built around structured data.</p><dl><div><dt>Awarded</dt><dd><time datetime="2026-03-06">March 6, 2026</time></dd></div><div><dt>Valid through</dt><dd><time datetime="2031-03-06">March 6, 2031</time></dd></div></dl><a class="button primary" href="assets/cabarles-databases-certificate.pdf" target="_blank" rel="noreferrer">View certificate PDF ↗</a></div>
-      </article>
-    </section>
-
-    <section class="section shell about" id="story">
-      <figure class="moon profile reveal"><img src="assets/john-cabarles-profile.png" alt="John Cabarles wearing glasses and a blue collared shirt" width="747" height="1024"></figure>
-      <article class="glass story reveal"><p class="eyebrow">ABOUT ME · JOHN CABARLES</p><h2>DEVELOPING SKILLS.<br><span>BUILDING PURPOSE.</span></h2><p>I’m a Computer Science student in the Philippines, developing a foundation in web development, programming, and database management. I enjoy translating a practical problem into an application with clear structure and a useful interface.</p><p>My portfolio includes CABUS, a tracker for goals, tasks, fitness, and expenses; SEIS, a Student Enrollment Information System built with React, Next.js, and Supabase; and ScamSignal, a project focused on identifying warning signs in suspicious messages and links.</p><p>I’m continuing to strengthen my technical skills through hands-on projects and am interested in opportunities to learn, collaborate, and contribute to useful software.</p><div class="profile-focus"><span>Web development</span><span>Database applications</span><span>Continuous learning</span></div></article>
-    </section>
-
-    <section class="section shell" id="contact"><div class="glass cta reveal"><p>PROJECTS · COLLABORATION · LEARNING OPPORTUNITIES</p><h2>LET’S BUILD<br><span>WHAT’S NEXT.</span></h2><p class="contact-intro">Have a project in mind or an opportunity to share? I’d welcome a conversation about how I can contribute and continue growing as a developer.</p>
-      <details class="contact-options">
-        <summary class="button primary">Get in touch</summary>
-        <div class="contact-panel">
-          <h3>Send me an email</h3>
-          <label for="contact-email">Email address</label>
-          <div class="email-copy"><input id="contact-email" type="text" value="j.cabarles.555471@umindanao.edu.ph" readonly spellcheck="false"><button class="button" id="copy-email" type="button" hidden>Copy email</button></div>
-          <p id="copy-email-status" role="status" aria-live="polite">You can select and copy the address, or choose an email option below.</p>
-          <div class="email-options"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=j.cabarles.555471%40umindanao.edu.ph" target="_blank" rel="noreferrer">Write in Gmail ↗</a><a href="mailto:j.cabarles.555471@umindanao.edu.ph">Use your email app</a></div>
+  <canvas class="cinema-bg-canvas" id="cinema-bg-canvas" aria-hidden="true"></canvas>
+  <canvas class="cinema-fg-canvas" id="cinema-fg-canvas" aria-hidden="true"></canvas>
+  <main id="main" class="portfolio-main">
+  <section class="hero" id="home" aria-label="John Cabarles — AI, Cybersecurity and Web Engineering">
+  <div class="hero-ambient-glow" aria-hidden="true"></div>
+  <div class="hero-stage-type" aria-hidden="true">
+    <div class="hero-monument-row row-top"><span class="hero-monument-word" data-word="John">John</span></div>
+    <div class="hero-monument-row row-bottom"><span class="hero-monument-word word-outlined" data-word="Cabarles">Cabarles</span></div>
+  </div>
+  <div class="hero-dock shell" data-hero-safezone data-swarm-safezone>
+    <div class="hero-dock-left">
+      <h1 class="hero-name" aria-label="John Cabarles — AI and Cybersecurity">AI &amp; Cybersecurity</h1>
+      <p class="hero-role">Applied AI · Web Engineering · Security</p>
+      <p class="lede"><span>I build <strong>web apps</strong>, <strong>AI systems</strong>, and</span> <span>tools for <strong>defensive cybersecurity</strong>.</span></p>
+    </div>
+    <div class="hero-dock-right">
+      <div class="actions"><a class="button primary" href="#projects">View projects <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/jannPoteto">GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+  <div class="hero-foot shell"><a href="#about">Scroll to explore ↓</a></div>
+</section>
+<section class="section about-stage-section" id="about" aria-labelledby="about-heading">
+  <div class="about-bg-layer" aria-hidden="true">
+    <div class="about-subtle-grid"></div>
+    <div class="about-code-bg" id="about-code-bg"></div>
+  </div>
+  <div class="about-radial-glow" aria-hidden="true"></div>
+  <canvas class="about-trail-canvas" id="about-trail-canvas" aria-hidden="true"></canvas>
+  <div class="signature-butterfly" id="signature-butterfly" data-depth="front" aria-hidden="true">
+    <div class="bf-body-rig" id="bf-body-rig">
+      <span class="bf-aura"></span>
+      <div class="bf-wing bf-wing-left"></div>
+      <div class="bf-wing bf-wing-right"></div>
+    </div>
+  </div>
+  <div class="about-canvas-grid">
+    <div class="about-name-stage" id="about-name-stage" aria-hidden="true">
+      <div class="about-name-parallax">
+        <div class="about-name-center-row">
+          <div class="about-word-wrap word-john" id="word-john">
+            <div class="about-word-scroll"><div class="about-word-float float-up"><span class="about-word-text" data-word="JOHN"><span class="about-char" id="char-j" style="--i:0"><span class="char-float"><span class="char-spring">J</span></span></span><span class="about-char" style="--i:1"><span class="char-float"><span class="char-spring">O</span></span></span><span class="about-char" style="--i:2"><span class="char-float"><span class="char-spring">H</span></span></span><span class="about-char" style="--i:3"><span class="char-float"><span class="char-spring">N</span></span></span></span></div></div>
+          </div>
+          <div class="about-word-wrap word-cabarles" id="word-cabarles">
+            <div class="about-word-scroll"><div class="about-word-float float-down"><span class="about-word-text" data-word="CABARLES"><span class="about-char" style="--i:0"><span class="char-float"><span class="char-spring">C</span></span></span><span class="about-char" style="--i:1"><span class="char-float"><span class="char-spring">A</span></span></span><span class="about-char" style="--i:2"><span class="char-float"><span class="char-spring">B</span></span></span><span class="about-char" style="--i:3"><span class="char-float"><span class="char-spring">A</span></span></span><span class="about-char" style="--i:4"><span class="char-float"><span class="char-spring">R</span></span></span><span class="about-char" style="--i:5"><span class="char-float"><span class="char-spring">L</span></span></span><span class="about-char" style="--i:6"><span class="char-float"><span class="char-spring">E</span></span></span><span class="about-char" style="--i:7"><span class="char-float"><span class="char-spring">S</span></span></span></span></div></div>
+          </div>
         </div>
-      </details>
-      <p class="contact-phone"><a href="tel:+639090438514">+63 909 043 8514</a></p>
-    </div></section>
-  </main>
-
-  <footer class="footer shell"><a class="brand" href="#home"><span class="brand-mark">JC</span><span class="brand-name">JOHN CABARLES</span><span>.</span></a><p>Ideas into experience.</p><small>© 2026 John Cabarles</small></footer>
-
-  <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="portfolio-chat" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3v-11a9 9 0 0 1 19 0Z"/><path d="M6 11h9m-9 4h6"/></svg>Ask about a project</button>
+      </div>
+    </div>
+    <div class="about-portrait-stage" id="about-portrait-stage">
+      <div class="about-portrait-parallax">
+        <div class="about-portrait-rig" id="about-portrait-rig">
+          <img class="about-rim-contour" src="assets/john-cutout.png" width="617" height="628" alt="" aria-hidden="true">
+          <div class="about-rim-sweep-mask" aria-hidden="true"><img class="about-rim-sweep-img" src="assets/john-cutout.png" width="617" height="628" alt=""></div>
+          <img class="about-cutout-img" src="assets/john-cutout.png" width="617" height="628" alt="Portrait cutout of John Cabarles wearing glasses and a blue gingham collared shirt" loading="lazy">
+          <img class="about-ink-strip about-ink-strip-a" src="assets/john-cutout.png" width="617" height="628" alt="" aria-hidden="true">
+          <img class="about-ink-strip about-ink-strip-b" src="assets/john-cutout.png" width="617" height="628" alt="" aria-hidden="true">
+          <img class="about-ink-invert" src="assets/john-cutout.png" width="617" height="628" alt="" aria-hidden="true">
+          <div class="about-cutout-fx" aria-hidden="true"><div class="about-scanlines"></div><div class="about-ink-grain"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-side about-side-left" data-swarm-safezone id="story">
+      <p class="kicker about-kicker">About me</p>
+      <h2 id="about-heading">Software with <em>security in mind.</em></h2>
+      <p class="about-lead">I study Computer Science at the University of Mindanao. I build web apps and explore how AI models and agents can help people work safely.</p>
+      <p class="about-body">I built Pauseglass to help people inspect suspicious messages, links, and files. My work on SEIS and CABUS spans role-based enrollment and everyday planning.</p>
+    </div>
+    <div class="about-side about-side-right" data-swarm-safezone>
+      <dl class="about-stats">
+        <div class="about-stat"><dt>Focus</dt><dd>AI, Cybersecurity &amp; Web Engineering</dd></div>
+        <div class="about-stat"><dt>Core Work</dt><dd>Applied AI · Threat Defense · Full-Stack Web</dd></div>
+        <div class="about-stat"><dt>Base</dt><dd>BS Computer Science, UM · Philippines</dd></div>
+      </dl>
+      <div class="about-cta-group">
+        <a class="button primary" href="https://github.com/jannPoteto">Explore my GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#projects">Continue to projects <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="projects" class="section cinema-section projects-section" aria-labelledby="projects-heading">
+  <div class="shell section-inner">
+    <div class="section-rule" aria-hidden="true"></div>
+    <header class="section-head" data-swarm-safezone>
+      <div>
+        <p class="kicker">Projects</p>
+        <h2 id="projects-heading">Selected <em>work.</em></h2>
+      </div>
+      <p>Three web apps for spotting scams, tracking daily goals, and managing enrollment.</p>
+    </header>
+    <div class="gallery" id="project-gallery" role="region" aria-label="Featured projects">
+      <article class="project pauseglass" data-swarm-safezone>
+        <button type="button" class="preview" aria-label="Enlarge Pauseglass screenshot"><span class="dispense-item"><span class="browser-window"><span class="browser-bar" aria-hidden="true"><i></i><span>Pauseglass</span></span><img loading="lazy" width="1440" height="900" src="assets/pauseglass-preview.webp" alt="Pauseglass web app featuring a purple pixel shield logo, Check before you click hero, and browser-local Message, Link, and File inspector"></span></span><span class="preview-zoom" aria-hidden="true">Enlarge ↗</span></button>
+        <div class="project-copy"><p class="kicker">Featured project · Cybersecurity</p><h3>Pauseglass</h3><p>Check suspicious messages, links, and files in your browser. Explore 27 common attack patterns and learn what to look for and what to do next.</p><ul class="project-stack" aria-label="Technologies"><li>Next.js</li><li>React</li><li>TypeScript</li><li>CSS</li></ul><div class="project-actions"><a href="projects/pauseglass.html">View project →</a><a href="https://pauseglass.vercel.app/pauseglass#scanner">Try demo ↗</a><a href="https://github.com/jannPoteto/pauseglass">Source on GitHub ↗</a></div></div>
+      </article>
+      <article class="project cabus" data-swarm-safezone>
+        <button type="button" class="preview" aria-label="Enlarge CABUS screenshot"><span class="dispense-item"><span class="browser-window"><span class="browser-bar" aria-hidden="true"><i></i><span>CABUS</span></span><img loading="lazy" width="1440" height="900" src="assets/cabus-full.webp" alt="Full CABUS demo page"></span></span><span class="preview-zoom" aria-hidden="true">Enlarge ↗</span></button>
+        <div class="project-copy"><p class="kicker">Web Application</p><h3>CABUS</h3><p>A dashboard that brings daily tasks, workouts, expenses, and long-term goals into one browser workspace.</p><ul class="project-stack" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="project-actions"><a href="projects/cabus.html">View project →</a><a href="previews/cabus/index.html">Try demo ↗</a><a href="https://cabus-tracker.repulse-coach-worker.workers.dev/">Original project ↗</a></div></div>
+      </article>
+      <article class="project seis" data-swarm-safezone>
+        <button type="button" class="preview" aria-label="Enlarge Student Enrollment screenshot"><span class="dispense-item"><span class="browser-window"><span class="browser-bar" aria-hidden="true"><i></i><span>Student Enrollment</span></span><img loading="lazy" width="1650" height="1095" src="assets/seis-main-dashboard.webp" alt="SEIS registrar dashboard showing semester enrollment, seat availability, and recent enrollments"></span></span><span class="preview-zoom" aria-hidden="true">Enlarge ↗</span></button>
+        <div class="project-copy"><p class="kicker">Role-Based Data System</p><h3>Student Enrollment</h3><p>A registrar dashboard for checking available seats and managing enrollment. Role-based access controls which records each user can change.</p><ul class="project-stack" aria-label="Technologies"><li>React</li><li>Next.js</li><li>Supabase</li></ul><div class="project-actions"><a href="projects/seis.html">View project →</a><a href="https://seis-react-app.vercel.app/dashboard">Try demo ↗</a><a href="https://seis-react-app.vercel.app/login">Open full SEIS app ↗</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section cinema-section skills-section" id="skills" aria-labelledby="skills-heading">
+  <div class="shell section-inner">
+    <div class="section-rule" aria-hidden="true"></div>
+    <header class="section-head" data-swarm-safezone>
+      <div>
+        <p class="kicker">Skills</p>
+        <h2 id="skills-heading">My <em>toolkit.</em></h2>
+      </div>
+      <p>The tools I use and where you can see them at work.</p>
+    </header>
+    <div class="tools" data-swarm-safezone>
+      <article class="skill-card interfaces">
+        <div class="skill-card-head">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="19" rx="2"/><path d="M2 10h24m-19-3h1m3 0h1m-2 6-3 3 3 3m7-6 3 3-3 3"/></svg></span>
+        </div>
+        <h3>Web engineering</h3>
+        <p>Building responsive interfaces, structured layouts, and interactive browser applications.</p>
+        <ul class="tech-list"><li><img src="assets/technology/html5.svg" width="18" height="18" alt="">HTML</li><li><img src="assets/technology/css3.svg" width="18" height="18" alt="">CSS</li><li><img src="assets/technology/javascript.svg" width="18" height="18" alt="">JavaScript</li>
+          <li><svg class="tech-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="2" fill="#3178c6"/><path d="M4.5 12.6h8.3M8.65 12.6v7.9m11.3-7c-.7-.7-1.7-1-2.7-1-1.4 0-2.4.8-2.4 1.9 0 2.5 5.5 1.4 5.5 4.2 0 1.2-1.1 2.1-2.7 2.1-1.2 0-2.2-.4-3-1.1" fill="none" stroke="#fff" stroke-width="1.5"/></svg>TypeScript</li>
+          <li><svg class="tech-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="#61dafb" stroke-width="1.4"><ellipse cx="12" cy="12" rx="11" ry="4.5"/><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="#61dafb"/></svg>React</li>
+          <li><svg class="tech-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#111"/><path d="M7.5 16.5v-9L19.1 22M16.5 7.5v6.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Next.js</li></ul>
+        <a class="skill-example" href="projects/cabus.html">Explore the CABUS dashboard <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="skill-card data">
+        <div class="skill-card-head">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 3 5 6.8v6.7c0 5.5 3.8 9.8 9 11.5 5.2-1.7 9-6 9-11.5V6.8L14 3Z"/><circle cx="14" cy="12.5" r="2.2"/><path d="M14 14.7v3.6M10.2 10.6l2 1.1M17.8 10.6l-2 1.1"/></svg></span>
+        </div>
+        <h3>AI &amp; cybersecurity</h3>
+        <p>Designing applied AI workflows, model-backed tooling, and defensive checks for web and text threats.</p>
+        <ul class="tech-list"><li><img src="assets/technology/python.svg" width="18" height="18" alt="">Python</li>
+          <li><svg class="tech-icon tech-icon-stroke" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.6 7.3 10 10.2M17.4 7.3 14 10.2M6.6 16.7 10 13.8M17.4 16.7 14 13.8"/></svg>Applied AI</li>
+          <li><svg class="tech-icon tech-icon-stroke" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="5" rx="1.2"/><rect x="15" y="4" width="6" height="5" rx="1.2"/><rect x="9" y="15" width="6" height="5" rx="1.2"/><path d="M9 6.5h6M18 9v2.5c0 1.4-1.1 2.5-2.5 2.5H12v1M6 9v2.5C6 12.9 7.1 14 8.5 14H12"/></svg>LLM Workflows</li>
+          <li><svg class="tech-icon tech-icon-stroke" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9M11 7.5v3.5l2.4 1.6"/></svg>Threat Analysis</li>
+          <li><svg class="tech-icon tech-icon-stroke" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.6 3 8.2 7 9.5 4-1.3 7-4.9 7-9.5V6l-7-3Z"/><path d="m9.2 12.1 2 2 3.8-4.2"/></svg>Prompt Defense</li>
+          <li><svg class="tech-icon tech-icon-stroke" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="11" cy="6" rx="7" ry="2.8"/><path d="M4 6v10c0 1.5 3.1 2.8 7 2.8M18 6v4.5M4 11c0 1.5 3.1 2.8 7 2.8"/><path d="M17.5 12.5 14 14v3c0 2.3 1.5 4.1 3.5 4.8 2-.7 3.5-2.5 3.5-4.8v-3l-3.5-1.5Z"/></svg>SQLi Defense</li></ul>
+        <a class="skill-example" href="projects/pauseglass.html">Inspect Pauseglass threat detection <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="skill-card version">
+        <div class="skill-card-head">
+          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><ellipse cx="14" cy="6" rx="10" ry="4"/><path d="M4 6v15c0 5 20 5 20 0V6M4 13c0 5 20 5 20 0"/></svg></span>
+        </div>
+        <h3>Backend, data &amp; Git</h3>
+        <p>Structuring relational schemas, role-based access, and maintainable Git repositories.</p>
+        <ul class="tech-list"><li><img src="assets/technology/php.svg" width="18" height="18" alt="">PHP</li><li><img src="assets/technology/java.svg" width="18" height="18" alt="">Java</li><li><img src="assets/technology/mysql.svg" width="18" height="18" alt="">MySQL</li>
+          <li><svg class="tech-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3ecf8e" d="M10 23.5c-.4.5-1.3.2-1.3-.5v-9.3h13.6z"/><path fill="#54e8a9" d="M14 .5c.4-.5 1.3-.2 1.3.5v9.3h6.5c.8 0 1.2.9.7 1.5l-1.6 1.9H2.2c-.8 0-1.2-.9-.7-1.5z"/></svg>Supabase</li>
+          <li><img src="assets/technology/git.svg" width="18" height="18" alt="">Git</li><li><img src="assets/technology/github.svg" width="18" height="18" alt="">GitHub</li></ul>
+        <p class="skill-note">Relational data modeling, least-privilege role rules, and clean branch/PR workflows across solo and team systems.</p>
+        <a class="skill-example" href="projects/seis.html">Data management in Student Enrollment <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section cinema-section certificates-section" id="certificates" aria-labelledby="certificates-heading">
+  <div class="shell section-inner">
+    <div class="section-rule" aria-hidden="true"></div>
+    <header class="section-head" data-swarm-safezone>
+      <div>
+        <p class="kicker">Certificates</p>
+        <h2 id="certificates-heading">Database <em>certification.</em></h2>
+      </div>
+    </header>
+    <article class="certificate-card dispense-card" data-swarm-safezone>
+      <button type="button" class="certificate-preview dispense-trigger" aria-label="Animate Databases certificate preview"><span class="dispense-item certificate-sheet"><img src="assets/cabarles-databases-certificate.png" alt="Information Technology Specialist certificate in Databases awarded to Cabarles John Jobert Laranang on March 6, 2026" width="1400" height="1082" loading="lazy"><span class="seal-layer" aria-hidden="true"></span></span></button>
+      <div class="certificate-copy"><p class="eyebrow">INFORMATION TECHNOLOGY SPECIALIST</p><h3>Databases</h3><p class="certificate-provider">Issued by Certiport · A Pearson VUE business</p><p>I apply relational design and query skills to projects like Student Enrollment, where records and seat counts need to agree.</p><dl><div><dt>Awarded</dt><dd><time datetime="2026-03-06">March 6, 2026</time></dd></div><div><dt>Valid through</dt><dd><time datetime="2031-03-06">March 6, 2031</time></dd></div></dl><a class="button primary" href="assets/cabarles-databases-certificate.pdf" target="_blank" rel="noreferrer">View certificate PDF ↗</a></div>
+    </article>
+  </div>
+</section>
+<section id="contact" class="section cinema-section contact-section contact" aria-labelledby="contact-heading">
+  <div class="shell section-inner">
+    <div class="section-rule" aria-hidden="true"></div>
+    <div class="contact-stage" data-swarm-safezone>
+      <p class="kicker">Contact</p>
+      <h2 id="contact-heading">Let’s build<br>something <em>reliable.</em></h2>
+      <p class="contact-lede">Have a web, AI, or security project in mind? Tell me what you’re building and where you need a hand.</p>
+      <a class="contact-direct-mail" href="mailto:j.cabarles.555471@umindanao.edu.ph">j.cabarles.555471@umindanao.edu.ph</a>
+      <div class="actions">
+        <a class="button primary" href="mailto:j.cabarles.555471@umindanao.edu.ph">Email me <span aria-hidden="true">↗</span></a>
+        <button type="button" class="button copy-email-btn" data-copy-email="j.cabarles.555471@umindanao.edu.ph">Copy email <span aria-hidden="true">⧉</span></button>
+        <a class="button" href="https://github.com/jannPoteto">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="sr-only" aria-live="polite" id="copy-email-status"></span>
+    </div>
+  </div>
+</section></main><footer class="shell footer"><a class="brand" href="#home" aria-label="John Cabarles home"><span class="mark">JC</span><span>John Cabarles</span></a><small>© 2026 John Cabarles</small><div class="footer-controls"><button type="button" class="footer-motion-toggle" data-motion-toggle hidden>Pause motion Ⅱ</button><a class="footer-top-link" href="#home">Back to top ↑</a></div></footer>
+</div>
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="portfolio-chat" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3v-11a9 9 0 0 1 19 0Z"/><path d="M6 11h9m-9 4h6"/></svg><span>Ask about a project</span></button>
   <section class="chat-widget" id="portfolio-chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
     <header class="chat-heading"><div><h2 id="chat-title">John’s portfolio guide</h2><p>Automated FAQ &amp; project inquiries</p></div><button class="chat-close" id="chat-close" type="button" aria-label="Close portfolio chat">×</button></header>
     <div class="chat-toolbar"><button id="chat-contact" type="button">Contact John</button><button id="chat-new" type="button">New chat</button></div>

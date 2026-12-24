@@ -1,0 +1,286 @@
+/* Right-Edge Scroll Progress Rail (Desktop > 768px) & Top Progress Bar (Mobile <= 768px)
+   GPU-composited (scaleY / translate3d / scaleX), passive scroll tracking, Dark & Light parity. */
+
+/* --------------------------------------------------------------------------
+   HIDE NATIVE VIEWPORT SCROLLBAR (Preserve wheel/trackpad/touch/keyboard scroll;
+   do NOT affect internal scrollbars like .chat-log)
+   -------------------------------------------------------------------------- */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+:root,
+:root[data-theme="dark"] {
+  --scroll-accent: var(--accent, #38bdf8);
+  --scroll-accent-ink: #7dd3fc;
+  --scroll-accent-soft: #0ea5e9;
+  --scroll-track-bg: rgba(164, 218, 255, 0.22);
+  --scroll-glow: rgba(56, 189, 248, 0.6);
+  --scroll-glow-strong: rgba(125, 211, 252, 0.94);
+  --scroll-label-muted: rgba(203, 229, 248, 0.72);
+  --scroll-label-hover: rgba(240, 249, 255, 0.98);
+  --scroll-dash-muted: rgba(164, 218, 255, 0.42);
+  --scroll-readout-ink: #8ad8ff;
+  --scroll-dot-core: #e6f8ff;
+  --scroll-text-halo: 0 1px 8px rgba(3, 8, 20, 0.94), 0 0 3px rgba(3, 8, 20, 0.98);
+}
+
+:root[data-theme="light"] {
+  --scroll-accent: #0284c7;
+  --scroll-accent-ink: #0369a1;
+  --scroll-accent-soft: #0ea5e9;
+  --scroll-track-bg: rgba(14, 40, 61, 0.22);
+  --scroll-glow: rgba(2, 132, 199, 0.46);
+  --scroll-glow-strong: rgba(14, 165, 233, 0.76);
+  --scroll-label-muted: rgba(15, 42, 66, 0.74);
+  --scroll-label-hover: #071220;
+  --scroll-dash-muted: rgba(14, 40, 61, 0.42);
+  --scroll-readout-ink: #0369a1;
+  --scroll-dot-core: #ffffff;
+  --scroll-text-halo: 0 1px 6px rgba(245, 245, 245, 0.96), 0 0 3px rgba(255, 255, 255, 1);
+}
+
+/* --------------------------------------------------------------------------
+   DESKTOP RIGHT-EDGE SCROLL RAIL (> 768px)
+   -------------------------------------------------------------------------- */
+.scroll-rail {
+  box-sizing: border-box;
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px;
+  z-index: 38;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  user-select: none;
+}
+
+.scroll-rail *,
+.scroll-mobile-bar,
+.scroll-mobile-bar * {
+  box-sizing: border-box;
+}
+
+.scroll-rail-header {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+
+.scroll-rail-percent {
+  min-width: 5ch;
+  text-align: right;
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--scroll-readout-ink);
+  text-shadow: var(--scroll-text-halo);
+}
+
+.scroll-rail-body {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 38vh, 280px);
+}
+
+/* 2px vertical track pinned near the right edge of the 100px rail */
+.scroll-rail-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 7px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--scroll-track-bg);
+}
+
+/* Cyan progress fill driven exclusively by GPU scaleY */
+.scroll-rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--scroll-accent-soft) 0%, var(--scroll-accent) 100%);
+  box-shadow: 0 0 8px var(--scroll-glow);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+/* Glowing cyan dot tracking the bottom tip of the fill via GPU translate3d */
+.scroll-rail-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--scroll-dot-core);
+  border: 2px solid var(--scroll-accent);
+  box-shadow:
+    0 0 8px var(--scroll-glow-strong),
+    0 0 16px var(--scroll-glow);
+  transform: translate3d(0, 0px, 0);
+  will-change: transform;
+}
+
+/* Tick layer */
+.scroll-rail-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scroll-tick {
+  position: absolute;
+  top: 0;
+  left: auto;
+  width: 25px;
+  right: 9px;
+  height: 24px;
+  margin: -12px 0 0;
+  padding: 0 0 0 2px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--scroll-label-muted);
+  text-align: right;
+  transform: translate3d(0, 0px, 0);
+  transition: color 0.18s ease;
+}
+
+.scroll-tick:not(:hover, :focus-visible) .scroll-tick-label {
+  opacity: 0;
+}
+
+.scroll-tick-label {
+  font-family: var(--mono, "IBM Plex Mono", monospace);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: inherit;
+  text-shadow: var(--scroll-text-halo);
+  transition: color 0.18s ease, text-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.scroll-tick-dash {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--scroll-dash-muted);
+  transform-origin: right center;
+  transform: scaleX(0.75);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.scroll-tick:hover {
+  color: var(--scroll-label-hover);
+}
+
+.scroll-tick:hover .scroll-tick-dash {
+  background: var(--scroll-accent);
+  transform: scaleX(1.1);
+}
+
+.scroll-tick.is-active,
+.scroll-tick[aria-current="location"] {
+  color: var(--scroll-accent-ink);
+}
+
+.scroll-tick.is-active .scroll-tick-label,
+.scroll-tick[aria-current="location"] .scroll-tick-label {
+  font-weight: 600;
+  text-shadow: 0 0 12px var(--scroll-glow), var(--scroll-text-halo);
+}
+
+.scroll-tick.is-active .scroll-tick-dash,
+.scroll-tick[aria-current="location"] .scroll-tick-dash {
+  background: var(--scroll-accent);
+  transform: scaleX(1.2);
+  box-shadow: 0 0 8px var(--scroll-glow);
+}
+
+.scroll-tick:focus-visible {
+  outline: 2px solid var(--a-focus-visible-outline, var(--scroll-accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE HORIZONTAL TOP SCROLL BAR (<= 768px)
+   -------------------------------------------------------------------------- */
+.scroll-mobile-bar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 52;
+  pointer-events: none;
+  background: var(--scroll-track-bg);
+}
+
+.scroll-mobile-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  background: linear-gradient(90deg, var(--scroll-accent-soft) 0%, var(--scroll-accent) 100%);
+  box-shadow:
+    0 0 10px var(--scroll-glow),
+    0 1px 4px var(--scroll-glow-strong);
+}
+
+@media (max-width: 768px) {
+  .scroll-rail {
+    display: none;
+  }
+
+  .scroll-mobile-bar {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION SUPPORT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-tick,
+  .scroll-tick-label,
+  .scroll-tick-dash,
+  .scroll-rail-dot,
+  .scroll-rail-fill,
+  .scroll-mobile-bar-fill {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,8 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEIS — Student Enrollment</title><link rel="stylesheet" href="project.css"></head>
-<body><header><a href="../index.html#projects">← Back to portfolio</a><span>John Cabarles · Selected projects</span></header><main>
-<p class="eyebrow">React · Next.js · Supabase · Deployed on Vercel</p><h1>SEIS — Student Enrollment</h1><p class="lead">An academic administration system for managing student records, courses, academic terms, enrollment, and reports, with a read-only assistant grounded in live records.</p><aside class="notice">The live application requires an authorized SEIS account. Available actions depend on the account’s admin, registrar, or viewer role. Source access requires permission to the private GitHub repository.</aside>
-<nav class="actions" aria-label="Student Enrollment project links"><a href="https://seis-react-app.vercel.app/">Open SEIS application ↗</a><a href="https://github.com/ling-cosmos/Student-Enrollment-Information-System">GitHub repository · access required ↗</a></nav>
-<figure><a href="../assets/seis-current.jpg" aria-label="Open full-size SEIS dashboard screenshot"><img src="../assets/seis-current.jpg" alt="Current blue SEIS dashboard showing five active courses and enrollment capacity"></a><figcaption>The current React dashboard with academic term, enrollment summaries, course capacity, and SEIS Assistant.</figcaption></figure>
-<section aria-labelledby="scope"><h2 id="scope">Project scope</h2><ul><li>Student registration and editable profiles</li><li>Courses, academic terms, and enrollment</li><li>Capacity checks, enrollment history, and reports</li><li>Supabase authentication and role-based administration</li><li>Read-only SEIS chatbot grounded in live records</li></ul></section>
-</main><footer>John Cabarles · SEIS</footer></body></html>
+<html lang="en" data-theme="dark"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030814"><meta name="description" content="Explore practical web applications and team projects by John Cabarles, a Computer Science student in the Philippines.">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#030814" : "#f5f5f5";
+    })();
+  </script>
+  <link rel="stylesheet" href="../palette.css"><link rel="stylesheet" href="../theme.css"><script defer src="../theme.js"></script>
+  <title>Student Enrollment — John Cabarles</title><link rel="icon" href="../favicon.svg">
+  <link rel="preload" href="../assets/fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css"><script defer src="../script.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="shell bar"><a class="brand" href="../index.html#home" aria-label="John Cabarles home"><span class="mark">JC</span><span>John Cabarles</span></a><div class="nav-pill"><button type="button" aria-label="Navigation menu" class="menu" aria-controls="nav" aria-expanded="false" hidden><span aria-hidden="true">☰</span></button><nav id="nav" aria-label="Main navigation"><span class="nav-indicator" aria-hidden="true"></span><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#certificates">Certificates</a><a href="../index.html#contact">Contact</a></nav><span class="nav-divider" aria-hidden="true"></span></div></div></header>
+<main class="shell detail" id="main"><a class="back" href="../index.html#projects">← Selected work</a><p class="kicker">Academic administration</p>
+<h1>Student Enrollment<span>.</span></h1><p class="detail-intro">Manage student records, course capacity, and enrollment in a role-aware dashboard.</p><div class="actions"><a class="button primary" href="https://seis-react-app.vercel.app/dashboard">Try demo <span aria-hidden="true">↗</span></a><a class="button" href="https://seis-react-app.vercel.app/login">Open full SEIS app <span aria-hidden="true">↗</span></a></div>
+<p class="viewer-access">Try demo opens your SEIS dashboard. Sign in with a Viewer account for read-only access.</p>
+<figure class="detail-preview seis"><img class="capture" loading="lazy" src="../assets/seis-main-dashboard.webp" alt="SEIS registrar dashboard showing semester enrollment, seat availability, and recent enrollments"><figcaption>SEIS registrar dashboard · Sample records</figcaption></figure>
+<div class="detail-grid"><article><h2>Purpose</h2><p>Follow a student from registration to enrollment and withdrawal. The dashboard shows course capacity and enrollment reports for your account.</p><h2>My contribution</h2><p><!-- Replace with John’s verified role and an example of his work. -->Individual contribution details to follow.</p></article><aside><h2>Technologies</h2><p>React · Vite · Next.js · Supabase (PostgreSQL)</p></aside></div></main><footer class="shell footer"><a class="brand" href="../index.html#home" aria-label="John Cabarles home"><span class="mark">JC</span><span>John Cabarles</span></a><small>© 2026 John Cabarles</small><a href="../index.html#home">Back to top ↑</a></footer></body></html>

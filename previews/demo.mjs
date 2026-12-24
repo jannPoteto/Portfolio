@@ -1,11 +1,12 @@
 import {seed,applyAction} from './demo-models.mjs';
 import {analyzeMessage} from './scam-rules.mjs';
 const project=document.body.dataset.project;
+const viewer = project === 'seis' && new URLSearchParams(location.search).get('role') === 'viewer';
 const config={
-  seis:{name:'Student Enrollment',subtitle:'Register a sample student, enroll them in a course, and inspect the report.',views:['Dashboard','Students','Enrollment','Courses','Reports'],repo:'https://github.com/ling-cosmos/Student-Enrollment-Information-System-Public'},
-  alaga:{name:'Alaga',subtitle:'Try recording, snoozing, and undoing a synthetic dose, then inspect inventory and history.',views:['Today','Medicines','History'],repo:'https://github.com/kaelxoxo/prog_lang'},
-  boja:{name:'Boja',subtitle:'Create a fictional case, connect a document entry, and track a sample deadline.',views:['Overview','Cases','Documents','Deadlines'],repo:'https://github.com/kaelxoxo/boja-law-office-project-vault'},
-  scamsignal:{name:'ScamSignal',subtitle:'Try the project’s deterministic message checks directly in your browser.',views:['Message checker'],repo:'https://github.com/ling-cosmos/scamsignal'},
+  seis:{name:'Student Enrollment',subtitle:'Register a sample student, enroll them in a course, and inspect the report.',views:['Dashboard','Students','Enrollment','Courses','Reports']},
+  alaga:{name:'Alaga',subtitle:'Try recording, snoozing, and undoing a synthetic dose, then inspect inventory and history.',views:['Today','Medicines','History']},
+  boja:{name:'Boja',subtitle:'Create a fictional case, connect a document entry, and track a sample deadline.',views:['Overview','Cases','Documents','Deadlines']},
+  scamsignal:{name:'ScamSignal',subtitle:'Try the project’s deterministic message checks directly in your browser.',views:['Message checker']},
 }[project];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,8 +27,21 @@ function stats(){
   if(project==='alaga')return stat(state.doses.filter(d=>['Taken','Skipped'].includes(d.status)).length+'/'+state.doses.length,'Final dose records')+stat(state.medicines.reduce((sum,m)=>sum+m.stock,0),'Demo stock units')+stat(state.history.length,'History entries');
   return stat(state.cases.length,'Sample cases')+stat(state.documents.length,'Document entries')+stat(state.deadlines.filter(d=>d.status==='Pending').length,'Pending deadlines');
 }
-function enrollmentRows(){return empty(state.enrollments,state.enrollments.map(e=>row(`<strong>${esc(state.students.find(s=>s.id===e.studentId).name)}</strong><small>${esc(state.courses.find(c=>c.id===e.courseId).name)}</small>${view==='Enrollment'?button('Withdraw demo enrollment','withdraw',e.studentId,e.courseId):''}`)).join(''));}
+function enrollmentRows(){return empty(state.enrollments,state.enrollments.map(e=>row(`<strong>${esc(state.students.find(s=>s.id===e.studentId).name)}</strong><small>${esc(state.courses.find(c=>c.id===e.courseId).name)}</small>${view==='Enrollment'&&!viewer?button('Withdraw demo enrollment','withdraw',e.studentId,e.courseId):''}`)).join(''));}
 function seis(){
+  if (viewer) {
+    const capacity = panel('Course capacity', state.courses.map(course => {
+      const occupied = state.enrollments.filter(record => record.courseId === course.id).length;
+      return row(`<strong>${esc(course.name)}</strong><small>${occupied} / ${course.capacity} places filled</small>`);
+    }).join(''));
+    if (view === 'Dashboard') return `<div class="demo-stats">${stats()}</div><div class="demo-grid">${panel('Recent enrollments', enrollmentRows())}${capacity}</div>`;
+    if (view === 'Enrollment') return panel('Current enrollments', enrollmentRows());
+    if (view === 'Courses') return capacity;
+    if (view === 'Students') return panel('Student directory', state.students.map(student =>
+      row(`<strong>${esc(student.name)}</strong><small>${esc(student.id)} · ${esc(student.program)}</small>`)
+    ).join(''));
+    // Reports use the same read-only summary as the enrollment workflow demo.
+  }
   if(view==='Dashboard')return `<div class="demo-stats">${stats()}</div><div class="demo-grid">${panel('Recent enrollments',enrollmentRows())}${panel('Try a complete workflow','<p>1. Add a fictional student in Students.</p><p>2. Open Enrollment and choose a course.</p><p>3. Check course capacity and the enrollment report.</p><p>Duplicate enrollments and full courses are rejected.</p>')}</div>`;
   if(view==='Students'){
     const list=state.students.filter(s=>(s.name+' '+s.program).toLowerCase().includes(query.toLowerCase()));
@@ -66,6 +80,7 @@ function act(action,data){
       $('#signal-result').innerHTML=`<h3>${hits.length?`${hits.length} warning sign${hits.length===1?'':'s'} found`:'No configured warning signs found'}</h3><ul class="signal-list">${hits.map(h=>`<li>${esc(h.label)}</li>`).join('')}</ul><p>${hits.length?'Verify the sender independently before responding, sharing credentials, or paying.':'This does not prove the message is safe. These checks can miss scams and can flag legitimate text.'}</p>${urls.length?'<h4>Detected addresses (not opened)</h4><ul>'+urls.map(u=>`<li><code>${esc(u)}</code></li>`).join('')+'</ul>':''}<p class="demo-help">Deterministic pattern checks from ScamSignal. No sender verification, browsing, or AI assessment is performed in this demo.</p>`;
       notice('Message checked locally.');return;
     }
+    if (viewer) return;
     state=applyAction(state,project,action,data);pending=null;render();notice('Demo updated. Changes apply only to this visit.');
   }catch(error){notice(error.message,true);}
 }
@@ -86,9 +101,14 @@ $('#demo-nav').addEventListener('click',event=>{const b=event.target.closest('[d
 function navigate(){view=config.views.find(v=>v.toLowerCase().replaceAll(' ','-')===location.hash.slice(1))||config.views[0];pending=null;render();notice('');}
 window.addEventListener('hashchange',navigate);
 $('#reset-demo').addEventListener('click',()=>{if(project!=='scamsignal')state=seed(project);query='';pending=null;render();notice('Sample data restored.');});
-$('#source-link').href=config.repo;
-const destinations={cabus:'cabus/index.html',seis:'seis.html',scamsignal:'scamsignal.html',alaga:'alaga.html',boja:'boja.html'};
+const destinations={cabus:'cabus/index.html',seis:'https://seis-react-app.vercel.app/dashboard',scamsignal:'scamsignal-painterly.html',alaga:'alaga.html',boja:'boja.html'};
 $('#project-choice').value=project;$('#project-choice').addEventListener('change',event=>{location.href=destinations[event.target.value];});
+if (viewer) {
+  $('#demo-type').textContent = 'Viewer · Sample data';
+  $('#demo-subtitle').textContent = 'Explore student records, course capacity, and enrollment reports.';
+  $('.notice').textContent = 'This read-only dashboard uses fictional records. Open the full SEIS app to sign in.';
+  $('#reset-demo').hidden = true;
+}
 if(project==='boja')$('#demo-type').textContent='Interactive concept · Fictional data';
 if(project==='alaga')$('#extra-link').innerHTML='<a href="alaga-screenshots.html">View actual Android screenshots ↗</a>';
 if(project==='boja')$('#extra-link').innerHTML='<a href="boja-overview.html">View concept overview ↗</a>';

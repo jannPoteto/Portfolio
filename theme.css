@@ -1,0 +1,72 @@
+.theme-switch {
+  display: inline-flex; align-items: center; flex: none;
+  width: 48px; height: 28px; padding: 2px; border-radius: 20px;
+  border: 1px solid var(--ink); background: var(--navy); cursor: pointer;
+  transition: transform 120ms ease;
+}
+.theme-switch:hover { transform: scale(1.05); }
+.theme-switch:active { transform: scale(.95); }
+.theme-switch:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.theme-knob {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); color: var(--bg);
+  transition: transform 370ms cubic-bezier(.25,1.65,.45,1);
+}
+.theme-knob svg { width: 14px; height: 14px; }
+.theme-switch[aria-checked="true"] .theme-knob { transform: translateX(20px); }
+
+body[data-ambient-paused] :is(.theme-switch, .theme-knob) { transition: none; }
+body[data-ambient-paused] .theme-switch:is(:hover,:active) { transform: none; }
+
+@property --wave-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -48px;
+}
+:root[data-theme-wave] {
+  --wave-origin: var(--theme-x) var(--theme-y);
+  --wave-leading: rgb(0 0 0 / .82);
+  --wave-trailing: rgb(255 255 255 / .36);
+}
+:root[data-theme-wave="light"] {
+  --wave-leading: rgb(255 255 255 / .85);
+  --wave-trailing: rgb(0 0 0 / .35);
+}
+/* Keep the foreground live above both snapshots, with the wave behind its wings. */
+:root[data-theme-wave] #cinema-fg-canvas { view-transition-name: wings; }
+:root[data-theme-wave]::view-transition { pointer-events: none; }
+:root[data-theme-wave]::view-transition-group(*) { animation: none; }
+:root[data-theme-wave]::view-transition-old(wings) { display: none; }
+:root[data-theme-wave]::view-transition-new(wings),
+:root[data-theme-wave]::view-transition-old(root),
+:root[data-theme-wave]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-theme-wave]::view-transition-new(root) {
+  mask-image: radial-gradient(circle at var(--wave-origin),
+    black calc(var(--wave-radius) - 22px), transparent calc(var(--wave-radius) + 12px));
+}
+:root[data-theme-wave]::view-transition-group(wings) {
+  z-index: 1;
+  background: radial-gradient(circle at var(--wave-origin),
+    transparent calc(var(--wave-radius) - 70px), var(--wave-trailing) calc(var(--wave-radius) - 23px),
+    var(--wave-leading) var(--wave-radius), transparent calc(var(--wave-radius) + 35px));
+}
+:root[data-theme-wave]::view-transition-new(root),
+:root[data-theme-wave]::view-transition-group(wings) {
+  animation: theme-wave 650ms cubic-bezier(.3,.1,.35,1) both;
+}
+@keyframes theme-wave {
+  from { --wave-radius: -48px; }
+  to { --wave-radius: var(--theme-radius); }
+}
+
+.bar nav { margin-inline-start: auto; }
+@media (max-width: 680px) {
+  .bar .menu { margin-inline-start: auto; }
+  .bar nav { order: 1; }
+}
+:root[data-theme="light"] .tech-list img[src$="github.svg"] { filter: none; }
+:root[data-theme="light"] a:hover { color: var(--eyebrow-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch, .theme-knob { transition: none; }
+  .theme-switch:is(:hover,:active) { transform: none; }
+}

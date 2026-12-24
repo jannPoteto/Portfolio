@@ -1,0 +1,469 @@
+/* Continuous Scroll-Lit Atmosphere, Canvas Z-Index Ladder & Chrome Theme Parity
+   Coordinates with hero-cinema.js (--atmos-* live CSS custom properties),
+   palette.css (--chrome-*, --atmos-*, --plate-*), and sections-cinema.css. */
+
+/* --------------------------------------------------------------------------
+   1. SCROLL-DRIVEN ATMOSPHERE DEFAULTS (graceful before JS / reduced motion)
+   -------------------------------------------------------------------------- */
+:root {
+  --atmos-progress: 0;
+  --atmos-glow-x: 52%;
+  --atmos-glow-y: 34%;
+  --atmos-glow-2-x: 24%;
+  --atmos-glow-2-y: 26%;
+  --atmos-glow-alpha: 0.92;
+  --atmos-haze-alpha: 0.56;
+  --atmos-vignette-alpha: 0.68;
+  --atmos-accent-r: 56;
+  --atmos-accent-g: 189;
+  --atmos-accent-b: 248;
+}
+
+/* --------------------------------------------------------------------------
+   2. STACKING CONTEXT HYGIENE & LEGACY SKY RETIREMENT
+   Z-index ladder:
+     0  = .cinema-atmosphere (fixed backdrop planes)
+     1  = #cinema-bg-canvas  (warping grid + far/mid butterflies + wake)
+     2  = monumental editorial backdrops (.hero-stage-type, .section-backdrop-word)
+     3  = #cinema-fg-canvas  (restrained foreground butterflies)
+     4  = foreground interactive content (.hero-dock, .hero-foot, #about, sections, footer)
+     40 = #chat-launcher, 41 = #portfolio-chat, 50 = .topbar
+   -------------------------------------------------------------------------- */
+.portfolio-page {
+  position: relative;
+  isolation: auto;
+  z-index: auto;
+}
+
+.portfolio-main {
+  position: relative;
+  isolation: auto;
+  z-index: auto;
+}
+
+:root[data-cinema-swarm] .sky-track,
+.portfolio-page:has(.cinema-atmosphere) .sky-track {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. FIXED CONTINUOUS ATMOSPHERE BACKDROP (z: 0)
+   -------------------------------------------------------------------------- */
+.cinema-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.cinema-atmosphere > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Plane 1: Deep continuous base gradient shifting subtly with page progress */
+.cinema-atmosphere .atmos-base {
+  inset: -12% 0;
+  background: linear-gradient(
+    180deg,
+    var(--atmos-bg-top) 0%,
+    var(--atmos-bg-mid) 46%,
+    var(--atmos-bg-deep) 100%
+  );
+  transform: translate3d(0, calc(var(--atmos-progress, 0) * -6%), 0);
+  will-change: transform;
+}
+
+/* Let the sky's brushwork continue along the margins of the reading areas. */
+.cinema-atmosphere .atmos-base::after,
+.cinema-atmosphere .water-currents {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(105deg, black, rgb(0 0 0 / .22) 32% 65%, black);
+  opacity: .17;
+}
+
+.cinema-atmosphere .atmos-base::after {
+  content: "";
+  background: url("assets/hero-starry-night.webp") 50% 36% / cover no-repeat;
+}
+
+.cinema-atmosphere .atmos-base.has-currents::after {
+  content: none;
+}
+
+.cinema-atmosphere .water-currents {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(105deg, black, rgb(0 0 0 / .35) 35% 54%, black);
+}
+
+:root[data-theme="light"] .cinema-atmosphere .atmos-base::after {
+  opacity: .09;
+}
+
+/* Plane 2: Primary chapter-lit focal spotlight */
+.cinema-atmosphere .atmos-glow-a {
+  inset: -6%;
+  opacity: var(--atmos-glow-alpha, 0.92);
+  background:
+    radial-gradient(
+      ellipse 56% 52% at var(--atmos-glow-x, 52%) var(--atmos-glow-y, 34%),
+      rgba(var(--atmos-accent-r, 56), var(--atmos-accent-g, 189), var(--atmos-accent-b, 248), 0.18) 0%,
+      rgba(var(--atmos-accent-r, 56), var(--atmos-accent-g, 189), var(--atmos-accent-b, 248), 0.09) 32%,
+      rgba(10, 44, 92, 0.20) 56%,
+      transparent 78%
+    );
+  will-change: transform, opacity;
+}
+
+:root[data-theme="light"] .cinema-atmosphere .atmos-glow-a {
+  background:
+    radial-gradient(
+      ellipse 58% 54% at var(--atmos-glow-x, 52%) var(--atmos-glow-y, 34%),
+      rgba(var(--atmos-accent-r, 56), var(--atmos-accent-g, 189), var(--atmos-accent-b, 248), 0.15) 0%,
+      rgba(176, 218, 246, 0.22) 34%,
+      rgba(216, 236, 250, 0.13) 58%,
+      transparent 78%
+    );
+}
+
+/* Plane 3: Secondary softer counter-light */
+.cinema-atmosphere .atmos-glow-b {
+  inset: -6%;
+  opacity: calc(var(--atmos-glow-alpha, 0.92) * 0.72);
+  background:
+    radial-gradient(
+      ellipse 44% 38% at var(--atmos-glow-2-x, 24%) var(--atmos-glow-2-y, 26%),
+      rgba(var(--atmos-accent-r, 56), var(--atmos-accent-g, 189), var(--atmos-accent-b, 248), 0.13) 0%,
+      rgba(var(--atmos-accent-r, 56), var(--atmos-accent-g, 189), var(--atmos-accent-b, 248), 0.045) 42%,
+      transparent 74%
+    );
+  will-change: transform, opacity;
+}
+
+:root[data-theme="light"] .cinema-atmosphere .atmos-glow-b {
+  background:
+    radial-gradient(
+      ellipse 46% 40% at var(--atmos-glow-2-x, 24%) var(--atmos-glow-2-y, 26%),
+      rgba(var(--atmos-accent-r, 56), var(--atmos-accent-g, 189), var(--atmos-accent-b, 248), 0.12) 0%,
+      rgba(202, 230, 248, 0.18) 44%,
+      transparent 76%
+    );
+}
+
+/* Plane 4: Distant atmospheric depth haze */
+.cinema-atmosphere .atmos-haze {
+  inset: -4%;
+  opacity: var(--atmos-haze-alpha, 0.56);
+  background:
+    radial-gradient(
+      ellipse 79% 32% at 47% 67%,
+      var(--atmos-haze-color) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 42% at 82% 18%,
+      color-mix(in srgb, var(--atmos-haze-color) 55%, transparent) 0%,
+      transparent 70%
+    );
+  will-change: transform, opacity;
+}
+
+/* A diagonal wash links the lit wing to the distant haze. */
+.cinema-atmosphere .atmos-haze::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg,
+    transparent 43%,
+    rgb(100 207 250 / .065) 51%,
+    transparent 58%,
+    rgb(110 213 255 / .055) 61%,
+    transparent 74%);
+  mask-image: linear-gradient(black, transparent 82%);
+}
+
+@media (max-width: 680px) {
+  .cinema-atmosphere .atmos-glow-a {
+    --atmos-glow-x: 50%;
+    --atmos-glow-y: 27%;
+  }
+}
+
+/* Plane 5: Soft peripheral vignette keeping reading zones calm */
+.cinema-atmosphere .atmos-vignette {
+  opacity: var(--atmos-vignette-alpha, 0.68);
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 50% 46%,
+      transparent 44%,
+      color-mix(in srgb, var(--atmos-vignette-color) 42%, transparent) 78%,
+      var(--atmos-vignette-color) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--atmos-vignette-color) 28%, transparent) 0%,
+      transparent 16%,
+      transparent 82%,
+      color-mix(in srgb, var(--atmos-vignette-color) 48%, transparent) 100%
+    );
+  will-change: opacity;
+}
+
+@keyframes atmos-breathe-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+  50% {
+    transform: translate3d(0.6%, -0.8%, 0) scale(1.032);
+  }
+}
+
+@keyframes atmos-breathe-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  50% {
+    transform: translate3d(-0.9%, 0.7%, 0) scale(0.975);
+  }
+}
+
+@keyframes atmos-haze-drift {
+  0%, 100% {
+    transform: translate3d(-0.5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(0.5%, -0.6%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-atmosphere .atmos-glow-a {
+    animation: atmos-breathe-a 11s ease-in-out infinite;
+  }
+
+  .cinema-atmosphere .atmos-glow-b {
+    animation: atmos-breathe-b 14.5s ease-in-out -3.5s infinite;
+  }
+
+  .cinema-atmosphere .atmos-haze {
+    animation: atmos-haze-drift 18s ease-in-out infinite;
+  }
+}
+
+body[data-ambient-paused] .cinema-atmosphere :is(.atmos-glow-a, .atmos-glow-b, .atmos-haze),
+body:has(#home[data-motion="paused"]) .cinema-atmosphere :is(.atmos-glow-a, .atmos-glow-b, .atmos-haze) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-atmosphere :is(.atmos-base, .atmos-glow-a, .atmos-glow-b, .atmos-haze, .atmos-vignette) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. FIXED FULL-VIEWPORT SIMULATION CANVASES (z: 1 & z: 3)
+   -------------------------------------------------------------------------- */
+#cinema-bg-canvas,
+.cinema-bg-canvas,
+#cinema-fg-canvas,
+.cinema-fg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+body[data-ambient-paused] :is(#cinema-bg-canvas, #cinema-fg-canvas) {
+  transform: translateY(calc(var(--still-frame-y, 0px) - var(--paused-scroll-y, 0px)));
+}
+
+#cinema-bg-canvas,
+.cinema-bg-canvas {
+  z-index: 1;
+}
+
+#cinema-fg-canvas,
+.cinema-fg-canvas {
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   5. CHROME GLASS PARITY — TOPBAR, FOOTER & CHAT LAUNCHER (Dark & Light)
+   Eliminates hardcoded dark-glass / white-ink collisions in Light mode.
+   -------------------------------------------------------------------------- */
+.topbar {
+  --nav-glass: var(--chrome-glass);
+  --nav-edge: var(--chrome-edge);
+  --nav-shadow: var(--chrome-shadow);
+}
+
+.topbar :is(.brand, .nav-pill) {
+  background: var(--chrome-glass);
+  border: 1px solid var(--chrome-edge);
+  box-shadow: var(--chrome-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+
+.topbar .brand {
+  color: var(--chrome-ink);
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.topbar .brand:hover {
+  color: var(--chrome-ink);
+  border-color: var(--chrome-pill-active-border);
+}
+
+.topbar #nav a {
+  color: var(--chrome-muted);
+  transition: color 200ms var(--ease-out);
+}
+
+.topbar #nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--chrome-ink);
+}
+
+.topbar #nav a::after {
+  inset: auto 16px 5px;
+  background: var(--chrome-focus);
+  opacity: 0.75;
+}
+
+.topbar .nav-indicator {
+  background: var(--chrome-pill-active);
+  border: 1px solid var(--chrome-pill-active-border);
+}
+
+.topbar .nav-divider {
+  background: var(--chrome-divider);
+}
+
+.topbar .theme-switch,
+.topbar .menu {
+  color: var(--chrome-ink);
+}
+
+.topbar .theme-switch {
+  background: transparent;
+  border: 1px solid var(--chrome-edge);
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), transform 120ms ease;
+}
+
+.topbar .menu {
+  border: 1px solid transparent;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .topbar .theme-switch:hover,
+  .topbar .menu:hover {
+    background: var(--chrome-pill-active);
+    border-color: var(--chrome-pill-active-border);
+  }
+}
+
+.topbar :is(button, a):focus-visible {
+  outline: 2px solid var(--chrome-focus);
+  outline-offset: 2px;
+}
+
+@media (width < 768px) {
+  .topbar #nav {
+    background: var(--chrome-glass-strong);
+    border: 1px solid var(--chrome-edge);
+    box-shadow: var(--chrome-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .topbar #nav.open {
+    display: flex;
+  }
+
+  .topbar #nav a::after {
+    inset: auto 16px 4px;
+  }
+}
+
+/* Footer chrome glass — crisp contrast in both Dark & Light themes */
+.portfolio-page .footer {
+  position: relative;
+  z-index: 4;
+  background: var(--chrome-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--chrome-edge);
+  box-shadow: var(--chrome-shadow);
+  color: var(--chrome-ink);
+}
+
+.portfolio-page .footer .brand {
+  color: var(--chrome-ink);
+}
+
+.portfolio-page .footer small {
+  color: var(--chrome-muted);
+}
+
+.portfolio-page .footer a {
+  color: var(--chrome-ink);
+}
+
+.portfolio-page .footer a:is(:hover, :focus-visible) {
+  color: var(--chrome-focus);
+}
+
+.portfolio-page .footer .footer-motion-toggle {
+  color: var(--chrome-muted);
+}
+
+.portfolio-page .footer .footer-motion-toggle:is(:hover, :focus-visible) {
+  color: var(--chrome-ink);
+}
+
+/* Floating chat launcher — harmonized obsidian / alabaster glass pill */
+body .chat-launcher {
+  background: var(--chrome-glass-strong);
+  border: 1px solid var(--chrome-pill-active-border);
+  color: var(--chrome-ink);
+  box-shadow: var(--chrome-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+}
+
+body .chat-launcher svg {
+  color: var(--chrome-focus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .chat-launcher:hover {
+    border-color: var(--chrome-focus);
+    color: var(--chrome-ink);
+    box-shadow: var(--plate-shadow-hover);
+  }
+}
+
+body .chat-launcher:focus-visible {
+  outline: 2px solid var(--chrome-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar .brand,
+  .topbar #nav a,
+  .topbar .theme-switch,
+  .topbar .menu {
+    transition: none;
+  }
+}
