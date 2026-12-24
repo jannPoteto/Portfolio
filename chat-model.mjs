@@ -1,7 +1,7 @@
 // Grounded portfolio FAQ and inquiry flow. No model service or network access.
 export const EMAIL = 'j.cabarles.555471@umindanao.edu.ph';
 export const PROJECTS = [
-  {name:'CABUS',pattern:/\bcabus\b/i,url:'previews/cabus/index.html',text:'CABUS brings goals, tasks, fitness, and expenses together. Its interactive demo lets you try the four trackers with sample data.'},
+  {name:'CABUS',pattern:/\bcabus\b/i,url:'https://cabus.vercel.app/',text:'CABUS brings goals and milestones, daily tasks, workouts, and monthly budgets together in one private Next.js and Supabase workspace.'},
   {name:'Student Enrollment',pattern:/\bseis\b|\bseas\b|student.*enrol|enrol.*system/i,url:'https://seis-react-app.vercel.app/dashboard',text:'The Student Enrollment Information System uses React, Next.js, and Supabase. Try demo opens the live SEIS dashboard. Sign in with a Viewer account for read-only access.'},
   {name:'Pauseglass',pattern:/pause\s*glass|scam\s*signal/i,url:'https://pauseglass.vercel.app/pauseglass#scanner',text:'Pauseglass lets you check suspicious messages, links, and files locally in your browser and explore 27 common attack patterns with warning signs and next steps. Files are never uploaded and a result is not a guarantee of safety.'},
 ];
